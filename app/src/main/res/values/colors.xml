@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Nature Theme Primary Palette -->
+    <color name="nature_green_dark">#1B4D2E</color>
+    <color name="nature_green_primary">#2E7D32</color>
+    <color name="nature_green_medium">#4CAF50</color>
+    <color name="nature_green_light">#81C784</color>
+    <color name="nature_green_mint">#A5D6A7</color>
+
+    <!-- Nature Wood & Earth Palette -->
+    <color name="nature_brown_dark">#3E2723</color>
+    <color name="nature_brown_primary">#5D4037</color>
+    <color name="nature_brown_medium">#8D6E63</color>
+    <color name="nature_brown_light">#D7CCC8</color>
+    <color name="nature_wood_surface">#EFEBE9</color>
+
+    <!-- Accent Highlights -->
+    <color name="nature_gold_primary">#F57F17</color>
+    <color name="nature_gold_light">#FFB300</color>
+    <color name="nature_yellow_primary">#FFF176</color>
+    <color name="nature_blue_primary">#1E88E5</color>
+    <color name="nature_blue_light">#64B5F6</color>
+
+    <!-- Backgrounds & Surfaces -->
+    <color name="nature_bg_light">#F1F8E9</color>
+    <color name="nature_bg_dark">#122216</color>
+    <color name="nature_card_border">#C8E6C9</color>
+
+    <!-- Text Palette -->
+    <color name="nature_text_dark">#1C2819</color>
+    <color name="nature_text_medium">#3E4E3A</color>
+    <color name="nature_text_light">#E8F5E9</color>
+    <color name="nature_text_disabled">#9E9E9E</color>
+</resources>

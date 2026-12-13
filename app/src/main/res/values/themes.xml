@@ -1,0 +1,31 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.TCPuzzle" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <item name="colorPrimary">@color/nature_green_primary</item>
+        <item name="colorSecondary">@color/nature_brown_primary</item>
+        <item name="android:windowBackground">@color/nature_bg_light</item>
+        <item name="android:textColor">@color/nature_text_dark</item>
+    </style>
+
+    <style name="Theme.TCPuzzle" parent="Base.Theme.TCPuzzle" />
+
+    <style name="Theme.TCPuzzle.Nature" parent="Base.Theme.TCPuzzle">
+        <item name="colorPrimary">@color/nature_green_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/nature_brown_primary</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="android:statusBarColor">@color/nature_green_dark</item>
+    </style>
+
+    <style name="Theme.TCPuzzle.Night" parent="Base.Theme.TCPuzzle">
+        <item name="colorPrimary">@color/nature_green_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/nature_brown_dark</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="android:windowBackground">@color/nature_bg_dark</item>
+        <item name="android:colorBackground">@color/nature_bg_dark</item>
+        <item name="android:textColor">@color/nature_text_light</item>
+        <item name="android:statusBarColor">@color/nature_green_dark</item>
+    </style>
+</resources>

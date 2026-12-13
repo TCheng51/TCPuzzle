@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#80FFE082">
+    <item>
+        <selector>
+            <item android:state_enabled="false">
+                <shape>
+                    <corners android:radius="18dp" />
+                    <solid android:color="#9E9E9E" />
+                </shape>
+            </item>
+            <item android:state_pressed="true">
+                <layer-list>
+                    <item>
+                        <shape>
+                            <corners android:radius="18dp" />
+                            <solid android:color="#E65100" />
+                        </shape>
+                    </item>
+                    <item android:top="4dp">
+                        <shape>
+                            <corners android:radius="18dp" />
+                            <gradient
+                                android:startColor="#F57F17"
+                                android:endColor="#E65100"
+                                android:angle="270" />
+                            <stroke android:width="2dp" android:color="#BF360C" />
+                        </shape>
+                    </item>
+                </layer-list>
+            </item>
+            <item>
+                <layer-list>
+                    <item>
+                        <shape>
+                            <corners android:radius="18dp" />
+                            <solid android:color="#E65100" />
+                        </shape>
+                    </item>
+                    <item android:bottom="4dp">
+                        <shape>
+                            <corners android:radius="18dp" />
+                            <gradient
+                                android:startColor="#FFA726"
+                                android:centerColor="#F57F17"
+                                android:endColor="#E65100"
+                                android:angle="270" />
+                            <stroke android:width="2dp" android:color="#FFE082" />
+                        </shape>
+                    </item>
+                </layer-list>
+            </item>
+        </selector>
+    </item>
+</ripple>

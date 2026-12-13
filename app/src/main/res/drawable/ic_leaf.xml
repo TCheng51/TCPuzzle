@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <!-- Leaf Body with Soft Gradient / Shading -->
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M48,8C28,24 16,48 18,72C20,84 28,92 42,94C60,96 78,82 84,58C90,34 76,16 58,8C54,6 50,7 48,8Z" />
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M48,8C32,24 22,46 24,68C26,78 34,86 46,88C52,82 56,72 58,58C62,38 58,22 48,8Z" />
+    <!-- Leaf Main Vein -->
+    <path
+        android:strokeColor="#1B4D2E"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M48,8C46,32 42,56 32,92" />
+    <!-- Side Veins -->
+    <path
+        android:strokeColor="#A5D6A7"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M46,30C56,26 66,28 72,34 M44,48C56,44 68,48 74,56 M40,66C50,64 60,68 64,76 M45,38C35,36 26,42 22,48 M42,58C32,58 24,64 20,72" />
+</vector>
