@@ -59,9 +59,8 @@ public class Level3Activity extends GameActivity {
         if (getSharedPreferences("TCPuzzleStats", MODE_PRIVATE).getBoolean("level_3_in_progress", false)) {
             restoreState();
         } else {
-            walls = MazeGenerator.generateMaze();
+            initializeMaze();
             startTime = System.currentTimeMillis();
-            renderMaze();
         }
 
         upButton.setOnClickListener(v -> movePlayer(-GRID_SIZE));
@@ -275,6 +274,10 @@ public class Level3Activity extends GameActivity {
             if (playerPos < 0 || playerPos >= MazeGenerator.GRID_CELLS || walls[playerPos]) {
                 playerPos = START_POS;
                 walls[playerPos] = false;
+            }
+            if (!MazeGenerator.isSolvable(walls, playerPos, END_POS)) {
+                walls = MazeGenerator.generateMaze();
+                playerPos = START_POS;
             }
         } else {
             walls = MazeGenerator.generateMaze();
