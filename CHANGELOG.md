@@ -2,6 +2,18 @@
 
 All notable changes to the **TCPuzzle** project will be documented in this file.
 
+## [1.2.0] - 2026-12-23
+
+### Added
+
+- **Generated Level 3 Mazes**: Level 3 now generates mazes and verifies there is a path from the player's position to the goal, including when restoring a saved game. Added unit tests for maze generation and solvability.
+
+### Changed
+
+- **Build JDK**: Updated the Gradle daemon toolchain to Java 25. Java source and target compatibility remain Java 17.
+
+---
+
 ## [1.1.0] - Recent Updates & Bug Fixes
 
 ### Fixed

@@ -21,6 +21,7 @@ All 4 levels are open from the Level Selection screen:
 
 3. **Level 3: Mini Maze**
    - Move the leaf from the bottom-left start cell to the top-right goal cell using the **Up**, **Down**, **Left**, and **Right** buttons.
+   - Each game uses a generated maze that is checked to ensure the goal is reachable.
    - Includes a timer and a **Pause / Resume** button.
 
 4. **Level 4: Logic Grid**
@@ -35,7 +36,8 @@ All 4 levels are open from the Level Selection screen:
 
 ## Tech Details
 
-- **Language**: Java (Java 17)
+- **Language**: Java (source and target compatibility: Java 17)
+- **Build JDK**: Java 25 (Gradle daemon toolchain)
 - **Min SDK**: 26 (Android 8.0)
 - **Compile / Target SDK**: 36
 - **Build Tool**: Gradle (Android Gradle Plugin 9.5.3)
