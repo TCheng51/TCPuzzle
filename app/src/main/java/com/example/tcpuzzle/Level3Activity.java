@@ -221,23 +221,7 @@ public class Level3Activity extends GameActivity {
     }
 
     private void saveStats() {
-        long endTime = System.currentTimeMillis();
-        long timeTakenSeconds = (endTime - startTime) / 1000;
-
-        SharedPreferences sharedPreferences = getSharedPreferences("TCPuzzleStats", MODE_PRIVATE);
-        SharedPreferences.Editor editor = sharedPreferences.edit();
-
-        String levelKey = "level_3";
-        editor.putBoolean(levelKey + "_completed", true);
-
-        long fastestTime = sharedPreferences.getLong(levelKey + "_fastest_time", -1);
-        if (fastestTime == -1 || timeTakenSeconds < fastestTime) {
-            editor.putLong(levelKey + "_fastest_time", timeTakenSeconds);
-        }
-
-        editor.apply();
-
-        // Bug 6: Show unlock toast for next level
+        saveLevelStats(3, startTime);
         Toast.makeText(this, getString(R.string.level_unlock_toast, 3, 4), Toast.LENGTH_SHORT).show();
     }
 

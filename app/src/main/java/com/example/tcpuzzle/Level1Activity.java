@@ -42,7 +42,6 @@ public class Level1Activity extends GameActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        androidx.activity.EdgeToEdge.enable(this);
         setContentView(R.layout.activity_level1);
         androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.level1), (v, insets) -> {
             androidx.core.graphics.Insets systemBars = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars());
@@ -275,23 +274,7 @@ public class Level1Activity extends GameActivity {
     }
 
     private void saveStats() {
-        long endTime = System.currentTimeMillis();
-        long timeTakenSeconds = (endTime - startTime) / 1000;
-
-        SharedPreferences sharedPreferences = getSharedPreferences("TCPuzzleStats", MODE_PRIVATE);
-        SharedPreferences.Editor editor = sharedPreferences.edit();
-
-        String levelKey = "level_1";
-        editor.putBoolean(levelKey + "_completed", true);
-
-        long fastestTime = sharedPreferences.getLong(levelKey + "_fastest_time", -1);
-        if (fastestTime == -1 || timeTakenSeconds < fastestTime) {
-            editor.putLong(levelKey + "_fastest_time", timeTakenSeconds);
-        }
-
-        editor.apply();
-
-        // Bug 6: Show unlock toast for next level
+        saveLevelStats(1, startTime);
         Toast.makeText(this, getString(R.string.level_unlock_toast, 1, 2), Toast.LENGTH_SHORT).show();
     }
 

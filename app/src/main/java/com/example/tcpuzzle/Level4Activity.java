@@ -167,21 +167,7 @@ public class Level4Activity extends GameActivity {
     }
 
     private void saveStats() {
-        long endTime = System.currentTimeMillis();
-        long timeTakenSeconds = (endTime - startTime) / 1000;
-
-        SharedPreferences sharedPreferences = getSharedPreferences("TCPuzzleStats", MODE_PRIVATE);
-        SharedPreferences.Editor editor = sharedPreferences.edit();
-
-        String levelKey = "level_4";
-        editor.putBoolean(levelKey + "_completed", true);
-
-        long fastestTime = sharedPreferences.getLong(levelKey + "_fastest_time", -1);
-        if (fastestTime == -1 || timeTakenSeconds < fastestTime) {
-            editor.putLong(levelKey + "_fastest_time", timeTakenSeconds);
-        }
-
-        editor.apply();
+        saveLevelStats(4, startTime);
     }
 
     // Bug 7: Mid-game save / restore

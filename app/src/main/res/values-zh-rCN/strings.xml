@@ -10,7 +10,6 @@
     <string name="level_3">第 3 关</string>
     <string name="level_4">第 4 关</string>
     <string name="settings_placeholder">设置将会在页面中实现</string>
-    <string name="game_placeholder">游戏内容</string>
     <string name="recipe_progress">食谱 %1$d/%2$d：制作 %3$s</string>
     <string name="ingredients_needed">所需材料：%1$s</string>
     <string name="level_complete">关卡完成！</string>

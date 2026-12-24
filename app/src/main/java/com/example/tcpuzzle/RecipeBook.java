@@ -4,6 +4,32 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/** A single drink recipe: the final result and the ingredients needed to make it. */
+class Recipe {
+
+    private final String result;
+    private final String[] ingredients;
+    private final String description;
+
+    Recipe(String result, String[] ingredients, String description) {
+        this.result = result;
+        this.ingredients = ingredients.clone();
+        this.description = description;
+    }
+
+    String getResult() {
+        return result;
+    }
+
+    String[] getIngredients() {
+        return ingredients.clone();
+    }
+
+    String getDescription() {
+        return description;
+    }
+}
+
 /** Holds the pool of recipes and picks a random one for Level 1. */
 public class RecipeBook {
 

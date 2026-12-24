@@ -9,13 +9,11 @@ import android.os.Vibrator;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public abstract class GameActivity extends AppCompatActivity {
 
     private static final String SETTINGS_PREFS = "TCPuzzleSettings";
+    private static final String STATS_PREFS = "TCPuzzleStats";
 
     private SoundPool soundPool;
     private int mergeSoundId = 0;
@@ -28,12 +26,6 @@ public abstract class GameActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_game);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.game), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
 
         loadSettings();
 
@@ -43,6 +35,20 @@ public abstract class GameActivity extends AppCompatActivity {
             winSoundId = soundPool.load(this, R.raw.win_sound, 1);
             failSoundId = soundPool.load(this, R.raw.fail_sound, 1);
         }
+    }
+
+    protected void saveLevelStats(int level, long startTime) {
+        long elapsedSeconds = (System.currentTimeMillis() - startTime) / 1000;
+        SharedPreferences stats = getSharedPreferences(STATS_PREFS, MODE_PRIVATE);
+        String levelKey = "level_" + level;
+        SharedPreferences.Editor editor = stats.edit()
+                .putBoolean(levelKey + "_completed", true);
+
+        long fastestTime = stats.getLong(levelKey + "_fastest_time", -1);
+        if (fastestTime == -1 || elapsedSeconds < fastestTime) {
+            editor.putLong(levelKey + "_fastest_time", elapsedSeconds);
+        }
+        editor.apply();
     }
 
     private void loadSettings() {

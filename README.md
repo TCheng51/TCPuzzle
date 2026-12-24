@@ -72,6 +72,6 @@ Run the unit tests from the project root:
 
 ## Project Structure
 
-- `app/src/main/java/com/example/tcpuzzle/` — Activities (`MainActivity`, `LevelSelectionActivity`, `SettingsActivity`, `StatisticsActivity`, `GameActivity`, `Level1Activity`–`Level4Activity`) and game logic (`Board`, `LogicPuzzle`, `MazeGenerator`, `MergeLogic`, `Recipe`, `RecipeBook`)
+- `app/src/main/java/com/example/tcpuzzle/` — Activities (`MainActivity`, `LevelSelectionActivity`, `SettingsActivity`, `StatisticsActivity`, `GameActivity`, `Level1Activity`–`Level4Activity`) and game logic (`Board`, `LogicPuzzle`, `MazeGenerator`, `MergeLogic`, `RecipeBook`, including the `Recipe` model)
 - `app/src/main/res/` — Layouts, drawables, sound effects (`res/raw/`), and translations (`values/`, `values-zh-rCN/`, `values-zh-rTW/`)
 - `app/src/test/java/com/example/tcpuzzle/` — JUnit unit tests

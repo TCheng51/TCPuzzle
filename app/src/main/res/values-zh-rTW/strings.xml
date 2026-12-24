@@ -10,7 +10,6 @@
     <string name="level_3">關卡 3</string>
     <string name="level_4">關卡 4</string>
     <string name="settings_placeholder">設定將會在此頁面實作</string>
-    <string name="game_placeholder">遊戲內容</string>
     <string name="recipe_progress">食譯 %1$d/%2$d：製作 %3$s</string>
     <string name="ingredients_needed">所需材料：%1$s</string>
     <string name="level_complete">關卡完成！</string>

@@ -10,7 +10,6 @@
     <string name="level_3">Level 3</string>
     <string name="level_4">Level 4</string>
     <string name="settings_placeholder">Settings will be implemented here</string>
-    <string name="game_placeholder">Game Content</string>
     <string name="recipe_progress">Recipe %1$d/%2$d: Make %3$s</string>
     <string name="ingredients_needed">Ingredients needed: %1$s</string>
     <string name="level_complete">Level Complete!</string>
