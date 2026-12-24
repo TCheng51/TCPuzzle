@@ -181,6 +181,87 @@
                 android:textStyle="bold"
                 android:textColor="@color/nature_green_dark" />
 
+            <!-- Level 5 -->
+            <Button
+                android:id="@+id/level5Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="32dp"
+                android:layout_marginEnd="32dp"
+                android:layout_marginTop="20dp"
+                android:text="@string/level_5"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                android:background="@drawable/nature_button_primary_bg"
+                android:textColor="@color/white"
+                app:backgroundTint="@null" />
+
+            <TextView
+                android:id="@+id/level5StatusText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/not_completed"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/nature_green_dark" />
+
+            <!-- Level 6 -->
+            <Button
+                android:id="@+id/level6Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="32dp"
+                android:layout_marginEnd="32dp"
+                android:layout_marginTop="20dp"
+                android:text="@string/level_6"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                android:background="@drawable/nature_button_primary_bg"
+                android:textColor="@color/white"
+                app:backgroundTint="@null" />
+
+            <TextView
+                android:id="@+id/level6StatusText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/not_completed"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/nature_green_dark" />
+
+            <!-- Level 7 -->
+            <Button
+                android:id="@+id/level7Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="32dp"
+                android:layout_marginEnd="32dp"
+                android:layout_marginTop="20dp"
+                android:text="@string/level_7"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                android:background="@drawable/nature_button_primary_bg"
+                android:textColor="@color/white"
+                app:backgroundTint="@null" />
+
+            <TextView
+                android:id="@+id/level7StatusText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/not_completed"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/nature_green_dark" />
+
         </LinearLayout>
     </ScrollView>
 

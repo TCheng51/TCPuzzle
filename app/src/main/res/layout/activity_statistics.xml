@@ -220,6 +220,99 @@
                         android:textSize="13sp" />
                 </TableRow>
 
+                <!-- Level 5 -->
+                <TableRow android:padding="6dp">
+                    <TextView
+                        android:id="@+id/level5Name"
+                        android:layout_width="0dp"
+                        android:layout_weight="1.4"
+                        android:text="@string/level5_full_name"
+                        android:textColor="@color/nature_text_dark"
+                        android:textStyle="bold"
+                        android:padding="6dp"
+                        android:textSize="13sp" />
+                    <TextView
+                        android:id="@+id/level5Status"
+                        android:layout_width="0dp"
+                        android:layout_weight="1.0"
+                        android:text="@string/completed"
+                        android:textColor="@color/nature_green_dark"
+                        android:textStyle="bold"
+                        android:visibility="invisible"
+                        android:padding="6dp"
+                        android:textSize="13sp" />
+                    <TextView
+                        android:id="@+id/level5Time"
+                        android:layout_width="0dp"
+                        android:layout_weight="1.2"
+                        android:text="@string/no_time"
+                        android:textColor="@color/nature_text_medium"
+                        android:padding="6dp"
+                        android:textSize="13sp" />
+                </TableRow>
+
+                <!-- Level 6 -->
+                <TableRow android:padding="6dp">
+                    <TextView
+                        android:id="@+id/level6Name"
+                        android:layout_width="0dp"
+                        android:layout_weight="1.4"
+                        android:text="@string/level6_full_name"
+                        android:textColor="@color/nature_text_dark"
+                        android:textStyle="bold"
+                        android:padding="6dp"
+                        android:textSize="13sp" />
+                    <TextView
+                        android:id="@+id/level6Status"
+                        android:layout_width="0dp"
+                        android:layout_weight="1.0"
+                        android:text="@string/completed"
+                        android:textColor="@color/nature_green_dark"
+                        android:textStyle="bold"
+                        android:visibility="invisible"
+                        android:padding="6dp"
+                        android:textSize="13sp" />
+                    <TextView
+                        android:id="@+id/level6Time"
+                        android:layout_width="0dp"
+                        android:layout_weight="1.2"
+                        android:text="@string/no_time"
+                        android:textColor="@color/nature_text_medium"
+                        android:padding="6dp"
+                        android:textSize="13sp" />
+                </TableRow>
+
+                <!-- Level 7 -->
+                <TableRow android:padding="6dp">
+                    <TextView
+                        android:id="@+id/level7Name"
+                        android:layout_width="0dp"
+                        android:layout_weight="1.4"
+                        android:text="@string/level7_full_name"
+                        android:textColor="@color/nature_text_dark"
+                        android:textStyle="bold"
+                        android:padding="6dp"
+                        android:textSize="13sp" />
+                    <TextView
+                        android:id="@+id/level7Status"
+                        android:layout_width="0dp"
+                        android:layout_weight="1.0"
+                        android:text="@string/completed"
+                        android:textColor="@color/nature_green_dark"
+                        android:textStyle="bold"
+                        android:visibility="invisible"
+                        android:padding="6dp"
+                        android:textSize="13sp" />
+                    <TextView
+                        android:id="@+id/level7Time"
+                        android:layout_width="0dp"
+                        android:layout_weight="1.2"
+                        android:text="@string/no_time"
+                        android:textColor="@color/nature_text_medium"
+                        android:padding="6dp"
+                        android:textSize="13sp" />
+                </TableRow>
+
             </TableLayout>
         </HorizontalScrollView>
     </ScrollView>

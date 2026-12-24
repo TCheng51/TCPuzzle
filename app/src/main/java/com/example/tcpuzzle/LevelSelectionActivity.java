@@ -14,16 +14,11 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class LevelSelectionActivity extends AppCompatActivity {
 
-    private Button level1Button;
-    private Button level2Button;
-    private Button level3Button;
-    private Button level4Button;
-    private TextView level1StatusText;
-    private TextView level2StatusText;
-    private TextView level3StatusText;
-    private TextView level4StatusText;
+    private static final int TOTAL_LEVELS = 7;
+
+    private final Button[] levelButtons = new Button[TOTAL_LEVELS];
+    private final TextView[] levelStatusTexts = new TextView[TOTAL_LEVELS];
     private TextView progressTextView;
-    private Button backButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,41 +31,47 @@ public class LevelSelectionActivity extends AppCompatActivity {
             return insets;
         });
 
-        level1Button = findViewById(R.id.level1Button);
-        level2Button = findViewById(R.id.level2Button);
-        level3Button = findViewById(R.id.level3Button);
-        level4Button = findViewById(R.id.level4Button);
-        level1StatusText = findViewById(R.id.level1StatusText);
-        level2StatusText = findViewById(R.id.level2StatusText);
-        level3StatusText = findViewById(R.id.level3StatusText);
-        level4StatusText = findViewById(R.id.level4StatusText);
+        levelButtons[0] = findViewById(R.id.level1Button);
+        levelButtons[1] = findViewById(R.id.level2Button);
+        levelButtons[2] = findViewById(R.id.level3Button);
+        levelButtons[3] = findViewById(R.id.level4Button);
+        levelButtons[4] = findViewById(R.id.level5Button);
+        levelButtons[5] = findViewById(R.id.level6Button);
+        levelButtons[6] = findViewById(R.id.level7Button);
+
+        levelStatusTexts[0] = findViewById(R.id.level1StatusText);
+        levelStatusTexts[1] = findViewById(R.id.level2StatusText);
+        levelStatusTexts[2] = findViewById(R.id.level3StatusText);
+        levelStatusTexts[3] = findViewById(R.id.level4StatusText);
+        levelStatusTexts[4] = findViewById(R.id.level5StatusText);
+        levelStatusTexts[5] = findViewById(R.id.level6StatusText);
+        levelStatusTexts[6] = findViewById(R.id.level7StatusText);
+
         progressTextView = findViewById(R.id.progressTextView);
-        backButton = findViewById(R.id.backButton);
+        Button backButton = findViewById(R.id.backButton);
 
         backButton.setOnClickListener(v -> {
             finish();
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
         });
 
-        level1Button.setOnClickListener(v -> {
-            startActivity(new Intent(LevelSelectionActivity.this, Level1Activity.class));
-            overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
-        });
+        Class<?>[] levelActivities = {
+                Level1Activity.class,
+                Level2Activity.class,
+                Level3Activity.class,
+                Level4Activity.class,
+                Level5Activity.class,
+                Level6Activity.class,
+                Level7Activity.class
+        };
 
-        level2Button.setOnClickListener(v -> {
-            startActivity(new Intent(LevelSelectionActivity.this, Level2Activity.class));
-            overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
-        });
-
-        level3Button.setOnClickListener(v -> {
-            startActivity(new Intent(LevelSelectionActivity.this, Level3Activity.class));
-            overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
-        });
-
-        level4Button.setOnClickListener(v -> {
-            startActivity(new Intent(LevelSelectionActivity.this, Level4Activity.class));
-            overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
-        });
+        for (int i = 0; i < TOTAL_LEVELS; i++) {
+            final Class<?> target = levelActivities[i];
+            levelButtons[i].setOnClickListener(v -> {
+                startActivity(new Intent(LevelSelectionActivity.this, target));
+                overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+            });
+        }
 
         updateLevelButtons();
     }
@@ -84,18 +85,14 @@ public class LevelSelectionActivity extends AppCompatActivity {
     private void updateLevelButtons() {
         SharedPreferences stats = getSharedPreferences("TCPuzzleStats", MODE_PRIVATE);
 
-        // All levels are unlocked by default.
-        updateLevelButton(level1Button, level1StatusText, 1, true, stats);
-        updateLevelButton(level2Button, level2StatusText, 2, true, stats);
-        updateLevelButton(level3Button, level3StatusText, 3, true, stats);
-        updateLevelButton(level4Button, level4StatusText, 4, true, stats);
-
-        // Feature B: Update progress indicator
         int completedCount = 0;
-        if (stats.getBoolean("level_1_completed", false)) completedCount++;
-        if (stats.getBoolean("level_2_completed", false)) completedCount++;
-        if (stats.getBoolean("level_3_completed", false)) completedCount++;
-        if (stats.getBoolean("level_4_completed", false)) completedCount++;
+        for (int i = 0; i < TOTAL_LEVELS; i++) {
+            int level = i + 1;
+            updateLevelButton(levelButtons[i], levelStatusTexts[i], level, true, stats);
+            if (stats.getBoolean("level_" + level + "_completed", false)) {
+                completedCount++;
+            }
+        }
         progressTextView.setText(getString(R.string.progress_format, completedCount));
     }
 
@@ -103,15 +100,7 @@ public class LevelSelectionActivity extends AppCompatActivity {
         button.setCompoundDrawablePadding(12);
         if (unlocked) {
             button.setEnabled(true);
-            if (level == 1) {
-                button.setText(R.string.level_1);
-            } else if (level == 2) {
-                button.setText(R.string.level_2);
-            } else if (level == 3) {
-                button.setText(R.string.level_3);
-            } else {
-                button.setText(R.string.level_4);
-            }
+            button.setText(getLevelTitleRes(level));
             button.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
         } else {
             button.setEnabled(false);
@@ -134,6 +123,19 @@ public class LevelSelectionActivity extends AppCompatActivity {
         } else {
             statusText.setText(R.string.not_completed);
             statusText.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
+        }
+    }
+
+    private int getLevelTitleRes(int level) {
+        switch (level) {
+            case 1: return R.string.level_1;
+            case 2: return R.string.level_2;
+            case 3: return R.string.level_3;
+            case 4: return R.string.level_4;
+            case 5: return R.string.level_5;
+            case 6: return R.string.level_6;
+            case 7: return R.string.level_7;
+            default: return R.string.level_1;
         }
     }
 }

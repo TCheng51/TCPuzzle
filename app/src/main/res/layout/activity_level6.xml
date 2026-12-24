@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/level6"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/nature_background"
+    tools:context=".Level6Activity">
+
+    <Button
+        android:id="@+id/backButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/back"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="20dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:drawableStart="@drawable/ic_arrow_back"
+        android:drawablePadding="8dp"
+        android:background="@drawable/nature_button_secondary_bg"
+        android:textColor="@color/white"
+        app:backgroundTint="@null"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/level6Title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/level6_title"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="@color/nature_green_dark"
+        android:layout_marginTop="12dp"
+        app:layout_constraintTop_toBottomOf="@id/backButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@id/level6Title"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="24dp">
+
+            <TextView
+                android:id="@+id/equationInstructions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/equation_instructions"
+                android:textSize="14sp"
+                android:textColor="@color/nature_text_dark"
+                android:gravity="center"
+                android:padding="12dp"
+                android:background="@drawable/wood_panel_bg" />
+
+            <!-- Stats & Target row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginTop="12dp">
+
+                <TextView
+                    android:id="@+id/timerText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/timer_default"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/nature_green_dark" />
+
+                <TextView
+                    android:id="@+id/targetText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1.2"
+                    android:gravity="center"
+                    android:text="@string/equation_target_default"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/nature_gold_primary" />
+
+                <TextView
+                    android:id="@+id/movesText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/moves_default"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/nature_brown_primary" />
+            </LinearLayout>
+
+            <!-- Equation Display with explicit left-to-right parentheses -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:layout_marginTop="16dp"
+                android:padding="12dp"
+                android:background="@drawable/bordered_panel">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/equation_order_hint"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/nature_text_medium"
+                    android:layout_marginBottom="8dp" />
+
+                <!-- Row 1: (( [N0] [op0] [N1] ) -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="(("
+                        android:textSize="26sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/nature_green_dark"
+                        android:paddingEnd="4dp" />
+
+                    <Button
+                        android:id="@+id/numSlot0"
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        android:padding="0dp"
+                        android:text="@string/slot_empty"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@null" />
+
+                    <Button
+                        android:id="@+id/opSlot0"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_marginEnd="6dp"
+                        android:padding="0dp"
+                        android:text="@string/slot_empty"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@null" />
+
+                    <Button
+                        android:id="@+id/numSlot1"
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        android:padding="0dp"
+                        android:text="@string/slot_empty"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@null" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=")"
+                        android:textSize="26sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/nature_green_dark"
+                        android:paddingStart="4dp" />
+                </LinearLayout>
+
+                <!-- Row 2: [op1] [N2] ) [op2] [N3] -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="10dp">
+
+                    <Button
+                        android:id="@+id/opSlot1"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_marginEnd="6dp"
+                        android:padding="0dp"
+                        android:text="@string/slot_empty"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@null" />
+
+                    <Button
+                        android:id="@+id/numSlot2"
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        android:padding="0dp"
+                        android:text="@string/slot_empty"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@null" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=")"
+                        android:textSize="26sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/nature_green_dark"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp" />
+
+                    <Button
+                        android:id="@+id/opSlot2"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_marginEnd="6dp"
+                        android:padding="0dp"
+                        android:text="@string/slot_empty"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@null" />
+
+                    <Button
+                        android:id="@+id/numSlot3"
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        android:padding="0dp"
+                        android:text="@string/slot_empty"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@null" />
+                </LinearLayout>
+
+                <!-- Live result bar -->
+                <TextView
+                    android:id="@+id/resultText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center"
+                    android:padding="10dp"
+                    android:text="@string/equation_result_incomplete"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/nature_green_dark" />
+
+                <TextView
+                    android:id="@+id/errorDetailText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="#C62828"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- Number Pool -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/equation_numbers_label"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/nature_green_dark" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginTop="6dp">
+
+                <Button
+                    android:id="@+id/poolNum0"
+                    android:layout_width="64dp"
+                    android:layout_height="56dp"
+                    android:layout_margin="6dp"
+                    android:text="2"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    android:background="@drawable/nature_button_chip_bg"
+                    app:backgroundTint="@null" />
+
+                <Button
+                    android:id="@+id/poolNum1"
+                    android:layout_width="64dp"
+                    android:layout_height="56dp"
+                    android:layout_margin="6dp"
+                    android:text="3"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    android:background="@drawable/nature_button_chip_bg"
+                    app:backgroundTint="@null" />
+
+                <Button
+                    android:id="@+id/poolNum2"
+                    android:layout_width="64dp"
+                    android:layout_height="56dp"
+                    android:layout_margin="6dp"
+                    android:text="5"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    android:background="@drawable/nature_button_chip_bg"
+                    app:backgroundTint="@null" />
+
+                <Button
+                    android:id="@+id/poolNum3"
+                    android:layout_width="64dp"
+                    android:layout_height="56dp"
+                    android:layout_margin="6dp"
+                    android:text="8"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    android:background="@drawable/nature_button_chip_bg"
+                    app:backgroundTint="@null" />
+            </LinearLayout>
+
+            <!-- Operators -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/equation_operators_label"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/nature_brown_primary" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginTop="6dp">
+
+                <Button
+                    android:id="@+id/opAddButton"
+                    android:layout_width="64dp"
+                    android:layout_height="52dp"
+                    android:layout_margin="6dp"
+                    android:text="+"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    android:background="@drawable/nature_button_secondary_bg"
+                    app:backgroundTint="@null" />
+
+                <Button
+                    android:id="@+id/opSubButton"
+                    android:layout_width="64dp"
+                    android:layout_height="52dp"
+                    android:layout_margin="6dp"
+                    android:text="−"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    android:background="@drawable/nature_button_secondary_bg"
+                    app:backgroundTint="@null" />
+
+                <Button
+                    android:id="@+id/opMulButton"
+                    android:layout_width="64dp"
+                    android:layout_height="52dp"
+                    android:layout_margin="6dp"
+                    android:text="×"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    android:background="@drawable/nature_button_secondary_bg"
+                    app:backgroundTint="@null" />
+
+                <Button
+                    android:id="@+id/opDivButton"
+                    android:layout_width="64dp"
+                    android:layout_height="52dp"
+                    android:layout_margin="6dp"
+                    android:text="÷"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    android:background="@drawable/nature_button_secondary_bg"
+                    app:backgroundTint="@null" />
+            </LinearLayout>
+
+            <!-- Action row: Undo, Clear, Reset -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginTop="16dp">
+
+                <Button
+                    android:id="@+id/undoButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minHeight="48dp"
+                    android:layout_marginEnd="6dp"
+                    android:text="@string/undo"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    android:background="@drawable/nature_button_bg"
+                    app:backgroundTint="@null" />
+
+                <Button
+                    android:id="@+id/clearButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minHeight="48dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginEnd="6dp"
+                    android:text="@string/clear"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    android:background="@drawable/nature_button_secondary_bg"
+                    app:backgroundTint="@null" />
+
+                <Button
+                    android:id="@+id/resetButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minHeight="48dp"
+                    android:layout_marginStart="6dp"
+                    android:text="@string/reset"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    android:background="@drawable/nature_button_accent_bg"
+                    app:backgroundTint="@null" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -18,8 +18,8 @@ public class StatisticsActivity extends AppCompatActivity {
 
     private SharedPreferences sharedPreferences;
     
-    private final TextView[] statusViews = new TextView[4];
-    private final TextView[] timeViews = new TextView[4];
+    private final TextView[] statusViews = new TextView[7];
+    private final TextView[] timeViews = new TextView[7];
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,11 +38,17 @@ public class StatisticsActivity extends AppCompatActivity {
         statusViews[1] = findViewById(R.id.level2Status);
         statusViews[2] = findViewById(R.id.level3Status);
         statusViews[3] = findViewById(R.id.level4Status);
+        statusViews[4] = findViewById(R.id.level5Status);
+        statusViews[5] = findViewById(R.id.level6Status);
+        statusViews[6] = findViewById(R.id.level7Status);
 
         timeViews[0] = findViewById(R.id.level1Time);
         timeViews[1] = findViewById(R.id.level2Time);
         timeViews[2] = findViewById(R.id.level3Time);
         timeViews[3] = findViewById(R.id.level4Time);
+        timeViews[4] = findViewById(R.id.level5Time);
+        timeViews[5] = findViewById(R.id.level6Time);
+        timeViews[6] = findViewById(R.id.level7Time);
 
         Button resetButton = findViewById(R.id.resetButton);
         Button backButton = findViewById(R.id.backButton);
@@ -66,7 +72,7 @@ public class StatisticsActivity extends AppCompatActivity {
     }
 
     private void updateUI() {
-        IntStream.range(0, 4).forEach(i -> {
+        IntStream.range(0, 7).forEach(i -> {
             String levelKey = "level_" + (i + 1);
             boolean isCompleted = sharedPreferences.getBoolean(levelKey + "_completed", false);
             long fastestTime = sharedPreferences.getLong(levelKey + "_fastest_time", -1);
