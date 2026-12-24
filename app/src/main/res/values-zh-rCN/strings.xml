@@ -77,7 +77,18 @@
     <string name="lunch_clue_4">4. Dana 没有订沙拉。</string>
     <string name="settings_sound">音效</string>
     <string name="settings_vibration">震动</string>
-    <string name="settings_theme">主题</string>
+    <string name="settings_theme">深色主题</string>
+    <string name="settings_section_feedback">声音与反馈</string>
+    <string name="settings_section_appearance">外观</string>
+    <string name="settings_sound_desc">播放操作音效和通关提示音</string>
+    <string name="settings_vibration_desc">点击和获胜时提供震动反馈</string>
+    <string name="settings_theme_desc">使用深色森林配色方案</string>
+    <string name="settings_language">语言</string>
+    <string name="settings_language_desc">选择您偏好的显示语言</string>
+    <string name="language_system">跟随系统</string>
+    <string name="language_english">English</string>
+    <string name="language_zh_cn">简体中文</string>
+    <string name="language_zh_tw">繁體中文</string>
     <string name="level_locked">已锁定</string>
     <string name="not_completed">未完成</string>
     <string name="hint">提示</string>
@@ -86,5 +97,52 @@
     <string name="paused">已暂停</string>
     <string name="level_unlock_toast">完成第 %1$d 关后即可解锁第 %2$d 关！</string>
     <string name="restart">重新开始</string>
-    <string name="progress_format">进度：%1$d/4</string>
+    <string name="progress_format">进度：%1$d/7</string>
+
+    <string name="moves_default">步数：0</string>
+    <string name="moves_format">步数：%1$d</string>
+    <string name="undo">撤销</string>
+    <string name="reset">重置</string>
+    <string name="slot_empty">\?</string>
+
+    <string name="level_5">第 5 关</string>
+    <string name="level5_title">第 5 关：电路连接</string>
+    <string name="level5_full_name">第 5 关：电路连接</string>
+    <string name="circuit_instructions">点击方格旋转电线，从绿色电源点亮所有灯泡。</string>
+    <string name="bulbs_default">灯泡：0/2</string>
+    <string name="bulbs_format">灯泡：%1$d/%2$d</string>
+    <string name="circuit_source_desc">电源方格</string>
+    <string name="circuit_sink_desc">目标灯泡方格</string>
+    <string name="circuit_tile_desc">第 %1$d 行第 %2$d 列电线方格</string>
+
+    <string name="level_6">第 6 关</string>
+    <string name="level6_title">第 6 关：算式谜题</string>
+    <string name="level6_full_name">第 6 关：算式谜题</string>
+    <string name="equation_instructions">每个数字使用一次并选择运算符，算出目标值。</string>
+    <string name="equation_order_hint">严格从左到右计算（仅限整数步骤）</string>
+    <string name="equation_target_default">目标：24</string>
+    <string name="equation_target_format">目标：%1$d</string>
+    <string name="equation_numbers_label">数字</string>
+    <string name="equation_operators_label">运算符</string>
+    <string name="equation_result_incomplete">= \?</string>
+    <string name="equation_result_value">= %1$d</string>
+    <string name="equation_result_match">= %1$d ✓</string>
+    <string name="equation_error_div_zero">无效：除以 0</string>
+    <string name="equation_error_non_integer">无效：有余数</string>
+
+    <string name="level_7">第 7 关</string>
+    <string name="level7_title">第 7 关：4×4 数独</string>
+    <string name="level7_full_name">第 7 关：数独</string>
+    <string name="sudoku_instructions">在每行、每列和每个 2×2 宫格中填入 1–4 且不重复。</string>
+    <string name="sudoku_filled_default">已填：7/16</string>
+    <string name="sudoku_filled_format">已填：%1$d/%2$d</string>
+    <string name="sudoku_conflicts_format">冲突：%1$d</string>
+    <string name="digit_1">1</string>
+    <string name="digit_2">2</string>
+    <string name="digit_3">3</string>
+    <string name="digit_4">4</string>
+    <string name="erase">清除</string>
+    <string name="sudoku_cell_desc">第 %1$d 行第 %2$d 列，%3$s</string>
+    <string name="sudoku_cell_locked_desc">固定线索第 %1$d 行第 %2$d 列，%3$s</string>
+    <string name="sudoku_cell_conflict_desc">第 %1$d 行第 %2$d 列冲突，%3$s</string>
 </resources>
