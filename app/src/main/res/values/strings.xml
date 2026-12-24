@@ -80,10 +80,6 @@
     <string name="settings_sound">Sound Effects</string>
     <string name="settings_vibration">Vibration</string>
     <string name="settings_theme">Theme</string>
-    <string name="settings_difficulty">Difficulty</string>
-    <string name="difficulty_easy">Easy</string>
-    <string name="difficulty_normal">Normal</string>
-    <string name="difficulty_hard">Hard</string>
     <string name="level_locked">Locked</string>
     <string name="not_completed">Not Completed</string>
     <string name="hint">Hint</string>

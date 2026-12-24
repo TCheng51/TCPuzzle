@@ -78,10 +78,6 @@
     <string name="settings_sound">音效</string>
     <string name="settings_vibration">震動</string>
     <string name="settings_theme">主題</string>
-    <string name="settings_difficulty">難度</string>
-    <string name="difficulty_easy">簡單</string>
-    <string name="difficulty_normal">普通</string>
-    <string name="difficulty_hard">困難</string>
     <string name="level_locked">已鎖定</string>
     <string name="not_completed">未完成</string>
     <string name="hint">提示</string>

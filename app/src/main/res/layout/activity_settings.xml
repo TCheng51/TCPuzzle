@@ -111,25 +111,6 @@
             android:layout_height="wrap_content"
             android:checked="false" />
 
-        <TextView
-            android:id="@+id/settingsDifficultyLabel"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/settings_difficulty"
-            android:textSize="17sp"
-            android:textStyle="bold"
-            android:textColor="@color/nature_text_dark"
-            android:paddingTop="12dp"
-            android:paddingBottom="4dp" />
-
-        <Spinner
-            android:id="@+id/difficultySpinner"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:background="@drawable/nature_card_bg"
-            android:padding="8dp" />
-
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

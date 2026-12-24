@@ -10,10 +10,7 @@ All 4 levels are open from the Level Selection screen:
 1. **Level 1: Mini Merge**
    - Pick ingredients and add them to the teapot (up to 4 items), then tap **Brew** to make the target drink.
    - Some drinks (like a Latte) need two steps: mix Milk + Coffee first, then add another Coffee.
-   - Difficulty in Settings changes how many recipes you need to finish:
-     - **Easy**: 3 recipes
-     - **Normal**: 5 recipes
-     - **Hard**: 7 recipes
+   - Finish 5 recipes to complete the level.
 
 2. **Level 2: Number Puzzle (3x3)**
    - Tap tiles next to the empty space to slide them and put the numbers **1 to 8** in order.
@@ -29,7 +26,7 @@ All 4 levels are open from the Level Selection screen:
    - Tap **Hint** if you need help, then tap **Submit** to check your answer.
 
 ### Other App Features
-- **Settings**: Turn sound effects and vibration on or off, switch between light and dark theme, and pick the difficulty level.
+- **Settings**: Turn sound effects and vibration on or off, and switch between light and dark theme.
 - **Statistics**: View which levels you finished and your fastest completion time (in seconds), or reset all saved stats.
 - **Auto-Save**: Your progress in a level is saved when you leave the screen and restored when you come back.
 - **Languages**: Supports English, Simplified Chinese (`zh-rCN`), and Traditional Chinese (`zh-rTW`).

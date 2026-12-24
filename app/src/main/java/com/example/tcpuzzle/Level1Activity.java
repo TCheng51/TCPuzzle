@@ -30,7 +30,7 @@ public class Level1Activity extends GameActivity {
     private RecipeBook recipeBook = new RecipeBook();
     private Recipe currentRecipe;
     private int completedRecipes = 0;
-    private int recipesToComplete;
+    private static final int RECIPES_TO_COMPLETE = 5;
 
     private long startTime;
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -66,17 +66,6 @@ public class Level1Activity extends GameActivity {
             finish();
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
         });
-
-        // Difficulty: 0 = Easy (3 recipes), 1 = Normal (5 recipes), 2 = Hard (7 recipes)
-        SharedPreferences settings = getSharedPreferences("TCPuzzleSettings", MODE_PRIVATE);
-        int difficulty = settings.getInt("difficulty", 1);
-        if (difficulty == 0) {
-            recipesToComplete = 3;
-        } else if (difficulty == 2) {
-            recipesToComplete = 7;
-        } else {
-            recipesToComplete = 5;
-        }
 
         if (getSharedPreferences("TCPuzzleStats", MODE_PRIVATE).getBoolean("level_1_in_progress", false)) {
             restoreState();
@@ -244,13 +233,13 @@ public class Level1Activity extends GameActivity {
         if (result.equals(currentRecipe.getResult())) {
             isTransitioning = true;
             completedRecipes++;
-            Toast.makeText(this, "Recipe " + completedRecipes + "/" + recipesToComplete + " Complete!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Recipe " + completedRecipes + "/" + RECIPES_TO_COMPLETE + " Complete!", Toast.LENGTH_SHORT).show();
 
             handler.postDelayed(() -> {
-                if (completedRecipes >= recipesToComplete) {
+                if (completedRecipes >= RECIPES_TO_COMPLETE) {
                     isLevelCompleted = true;
                     statusText.setText(R.string.level_complete);
-                    Toast.makeText(this, getString(R.string.level_complete) + " You made " + recipesToComplete + " recipes!", Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, getString(R.string.level_complete) + " You made " + RECIPES_TO_COMPLETE + " recipes!", Toast.LENGTH_LONG).show();
                     saveStats();
                     clearSavedState();
                     handler.postDelayed(this::finish, 1000);
@@ -267,8 +256,8 @@ public class Level1Activity extends GameActivity {
     }
 
     private void updateStatus() {
-        if (completedRecipes < recipesToComplete) {
-            statusText.setText(getString(R.string.recipe_progress, (completedRecipes + 1), recipesToComplete, currentRecipe.getResult()));
+        if (completedRecipes < RECIPES_TO_COMPLETE) {
+            statusText.setText(getString(R.string.recipe_progress, (completedRecipes + 1), RECIPES_TO_COMPLETE, currentRecipe.getResult()));
             taskDescription.setText(getString(R.string.ingredients_needed, currentRecipe.getDescription()));
         }
     }
