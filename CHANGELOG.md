@@ -2,6 +2,21 @@
 
 All notable changes to the **TCPuzzle** project will be documented in this file.
 
+## [1.3.0] - 2026-12-24
+
+### Added
+
+- **Three New Puzzle Levels**: Added Level 5 (Circuit Connect), Level 6 (Equation Puzzle), and Level 7 (4×4 Sudoku), bringing the game to seven levels.
+- **Language Selection**: Added in-app language choices for System, English, Simplified Chinese, and Traditional Chinese.
+
+### Changed
+
+- **Settings**: Redesigned the settings screen with larger switches and clearer sections for audio, vibration, appearance, and language.
+- **Level Selection & Statistics**: Expanded progress tracking and completion statistics to include all seven levels.
+- **Java Compilation**: Updated the compiler source and target arguments to Java 25; the Gradle compile options are set to Java 21.
+
+---
+
 ## [1.2.0] - 2026-12-23
 
 ### Added
@@ -10,7 +25,7 @@ All notable changes to the **TCPuzzle** project will be documented in this file.
 
 ### Changed
 
-- **Build JDK**: Updated the Gradle daemon toolchain to Java 25. Java source and target compatibility remain Java 17.
+- **Build JDK**: Updated the Gradle daemon toolchain to Java 25.
 
 ---
 

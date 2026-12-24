@@ -1,11 +1,11 @@
 # TCPuzzle
 
-TCPuzzle is a simple Android puzzle game app with 4 mini-games, settings, and score tracking.
+TCPuzzle is a simple Android puzzle game app with 7 mini-games, settings, and score tracking.
 
 ## Features
 
-### 4 Puzzle Levels
-All 4 levels are open from the Level Selection screen:
+### 7 Puzzle Levels
+All 7 levels are open from the Level Selection screen:
 
 1. **Level 1: Mini Merge**
    - Pick ingredients and add them to the teapot (up to 4 items), then tap **Brew** to make the target drink.
@@ -22,18 +22,30 @@ All 4 levels are open from the Level Selection screen:
    - Includes a timer and a **Pause / Resume** button.
 
 4. **Level 4: Logic Grid**
-   - Read the story and 4 clues, then match each person (Amy, Ben, Cody, Dana) to the right item.
+   - Solve a randomized matching puzzle by using its story and clues to assign a unique item to each person.
    - Tap **Hint** if you need help, then tap **Submit** to check your answer.
+
+5. **Level 5: Circuit Connect**
+   - Rotate wire tiles to connect the power source to both bulbs.
+   - Track your time, moves, and powered bulbs as you solve the circuit.
+
+6. **Level 6: Equation Puzzle**
+   - Arrange four numbers and choose addition, subtraction, multiplication, or division to reach the target.
+   - Use each number once; equations are evaluated left-to-right with integer division.
+
+7. **Level 7: 4×4 Sudoku**
+   - Fill the grid with digits **1 to 4** so each row, column, and 2×2 box contains no duplicates.
+   - Enter digits with the number pad and use **Erase** to clear a cell.
 
 ### Other App Features
 - **Settings**: Turn sound effects and vibration on or off, and switch between light and dark theme.
-- **Statistics**: View which levels you finished and your fastest completion time (in seconds), or reset all saved stats.
+- **Language Selection**: Choose System, English, Simplified Chinese, or Traditional Chinese.
+- **Statistics**: View completion status and fastest completion times for all seven levels, or reset all saved stats.
 - **Auto-Save**: Your progress in a level is saved when you leave the screen and restored when you come back.
-- **Languages**: Supports English, Simplified Chinese (`zh-rCN`), and Traditional Chinese (`zh-rTW`).
 
 ## Tech Details
 
-- **Language**: Java (source and target compatibility: Java 17)
+- **Language**: Java (compiler source and target arguments: Java 25; Gradle compile options: Java 21)
 - **Build JDK**: Java 25 (Gradle daemon toolchain)
 - **Min SDK**: 26 (Android 8.0)
 - **Compile / Target SDK**: 36
@@ -69,6 +81,6 @@ Run the unit tests from the project root:
 
 ## Project Structure
 
-- `app/src/main/java/com/example/tcpuzzle/` — Activities (`MainActivity`, `LevelSelectionActivity`, `SettingsActivity`, `StatisticsActivity`, `GameActivity`, `Level1Activity`–`Level4Activity`) and game logic (`Board`, `LogicPuzzle`, `MazeGenerator`, `MergeLogic`, `RecipeBook`, including the `Recipe` model)
+- `app/src/main/java/com/example/tcpuzzle/` — Activities (`MainActivity`, `LevelSelectionActivity`, `SettingsActivity`, `StatisticsActivity`, `GameActivity`, `Level1Activity`–`Level7Activity`) and game logic/state (`Board`, `CircuitConnectState`, `EquationPuzzleState`, `LogicPuzzle`, `MazeGenerator`, `MergeLogic`, `RecipeBook`, `SudokuState`)
 - `app/src/main/res/` — Layouts, drawables, sound effects (`res/raw/`), and translations (`values/`, `values-zh-rCN/`, `values-zh-rTW/`)
 - `app/src/test/java/com/example/tcpuzzle/` — JUnit unit tests
