@@ -1,7 +1,6 @@
 package com.example.tcpuzzle;
 
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
@@ -20,12 +19,14 @@ public class LevelSelectionActivity extends AppCompatActivity {
     private final TextView[] levelStatusTexts = new TextView[TOTAL_LEVELS];
     private final TextView[] levelSubtitles = new TextView[TOTAL_LEVELS];
     private TextView progressTextView;
+    private GameProgressStore progressStore;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_level_selection);
+        progressStore = new GameProgressStore(this);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.levelSelection), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -92,20 +93,19 @@ public class LevelSelectionActivity extends AppCompatActivity {
     }
 
     private void updateLevelButtons() {
-        SharedPreferences stats = getSharedPreferences("TCPuzzleStats", MODE_PRIVATE);
-
         int completedCount = 0;
         for (int i = 0; i < TOTAL_LEVELS; i++) {
             int level = i + 1;
-            updateLevelButton(levelButtons[i], levelStatusTexts[i], levelSubtitles[i], level, true, stats);
-            if (stats.getBoolean("level_" + level + "_completed", false)) {
+            GameProgress progress = progressStore.getGameProgress(level);
+            updateLevelButton(levelButtons[i], levelStatusTexts[i], levelSubtitles[i], level, true, progress);
+            if (progress.isCompleted()) {
                 completedCount++;
             }
         }
         progressTextView.setText(getString(R.string.progress_format, completedCount));
     }
 
-    private void updateLevelButton(Button button, TextView statusText, TextView subtitle, int level, boolean unlocked, SharedPreferences stats) {
+    private void updateLevelButton(Button button, TextView statusText, TextView subtitle, int level, boolean unlocked, GameProgress progress) {
         button.setCompoundDrawablePadding(12);
         if (unlocked) {
             button.setEnabled(true);
@@ -126,28 +126,38 @@ public class LevelSelectionActivity extends AppCompatActivity {
 
         subtitle.setText(getLevelSubtitleRes(level));
 
-        long fastestTime = stats.getLong("level_" + level + "_fastest_time", -1);
-        boolean completed = stats.getBoolean("level_" + level + "_completed", false);
-        if (completed) {
-            statusText.setText(getResources().getQuantityString(R.plurals.seconds, (int) fastestTime, fastestTime));
+        if (progress.isCompleted()) {
+            Integer bestTime = progress.getBestTimeSeconds();
+            if (bestTime != null) {
+                String bestTimeStr = formatTime(bestTime);
+                statusText.setText(getString(R.string.best_time_format, bestTimeStr));
+            } else {
+                statusText.setText(R.string.completed);
+            }
             statusText.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_check, 0, 0, 0);
             statusText.setCompoundDrawablePadding(8);
         } else {
-            statusText.setText(R.string.not_completed);
+            statusText.setText(R.string.not_played);
             statusText.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
         }
     }
 
+    private String formatTime(int seconds) {
+        int minutes = seconds / 60;
+        int secs = seconds % 60;
+        return String.format("%02d:%02d", minutes, secs);
+    }
+
     private int getLevelTitleRes(int level) {
         switch (level) {
-            case 1: return R.string.level_1;
-            case 2: return R.string.level_2;
-            case 3: return R.string.level_3;
-            case 4: return R.string.level_4;
-            case 5: return R.string.level_5;
-            case 6: return R.string.level_6;
-            case 7: return R.string.level_7;
-            default: return R.string.level_1;
+            case 1: return R.string.game_1;
+            case 2: return R.string.game_2;
+            case 3: return R.string.game_3;
+            case 4: return R.string.game_4;
+            case 5: return R.string.game_5;
+            case 6: return R.string.game_6;
+            case 7: return R.string.game_7;
+            default: return R.string.game_1;
         }
     }
 

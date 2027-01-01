@@ -2,6 +2,51 @@
 
 All notable changes to the **TCPuzzle** project will be documented in this file.
 
+## [1.4.0] - 2026-01-01
+
+### Changed
+
+- **Level → Game Terminology**: Refactored all "Level" references to "Game" throughout the app, including UI labels, titles, and user-facing strings. Games are now labeled "Game 1" through "Game 7" instead of "Level 1" through "Level 7".
+- **Game Order Updated**: Reordered games to match recommended progression:
+  - Game 1: Mini Maze (was Level 3)
+  - Game 2: Mini Merge (was Level 1)
+  - Game 3: Circuit Connect (was Level 5)
+  - Game 4: Number Puzzle 3x3 (was Level 2)
+  - Game 5: 4x4 Sudoku (was Level 7)
+  - Game 6: Equation Puzzle (was Level 6)
+  - Game 7: Logic Grid (was Level 4)
+
+### Added
+
+- **GameProgress Model**: New data model (`GameProgress.java`) tracking completion status, completion count, best time, and last played timestamp for each game.
+- **GameProgressStore**: New persistence layer (`GameProgressStore.java`) using SharedPreferences to store and retrieve game progress data.
+- **Best Time Display**: Game Selection screen now displays formatted best times (e.g., "Best: 01:12") for completed games.
+- **Completion Count**: Tracks how many times each game has been completed (useful for replayable games).
+- **Last Played Timestamp**: Records when each game was last played.
+- **Legacy Data Migration**: Automatically migrates existing `level_*` completion and best time data to new `game_*` format without data loss.
+- **Category Subtitles**: Game Selection screen now shows category labels (Spatial Navigation, Ingredient Merging, Circuit Wiring, Sliding Tiles, Logic Puzzle, Math Equations, Deductive Reasoning) below each game title.
+
+### Technical Details
+
+- **New Files**:
+  - `GameProgress.java` — Data model for game progress
+  - `GameProgressStore.java` — SharedPreferences-based persistence with migration
+- **Modified Files**:
+  - `GameActivity.java` — Updated to use GameProgressStore for completion recording
+  - `LevelSelectionActivity.java` — Updated to display game labels, best times, and completion status
+  - `activity_level_selection.xml` — Added subtitle TextViews for category labels
+  - `strings.xml` (English, zh-rCN, zh-rTW) — Updated all level/game strings with new terminology
+- **Backward Compatibility**: Legacy `level_*` keys are maintained during transition; migration is one-time and controlled by a flag.
+
+### Migration Notes
+
+- Existing user progress is preserved through automatic migration from `level_*` to `game_*` keys.
+- Migration flag (`game_progress_migration_v1`) ensures migration runs only once.
+- Legacy keys are kept for safety during the transition period.
+- No user action required; migration happens automatically on first app launch after update.
+
+---
+
 ## [1.3.0] - 2026-12-24
 
 ### Added

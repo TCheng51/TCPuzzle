@@ -4,17 +4,27 @@
     <string name="quick_start">Quick Start</string>
     <string name="settings">Settings</string>
     <string name="statistics">Statistics</string>
-    <string name="level_selection">Level Selection</string>
-    <string name="level_1">Level 1: Mini Maze</string>
-    <string name="level_2">Level 2: Mini Merge</string>
-    <string name="level_3">Level 3: Circuit Connect</string>
-    <string name="level_4">Level 4: Number Puzzle</string>
-    <string name="level_5">Level 5: 4x4 Sudoku</string>
-    <string name="level_6">Level 6: Equation Puzzle</string>
-    <string name="level_7">Level 7: Logic Grid</string>
+    <string name="level_selection">Game Selection</string>
+    <string name="level_1">Game 1: Mini Maze</string>
+    <string name="level_2">Game 2: Mini Merge</string>
+    <string name="level_3">Game 3: Circuit Connect</string>
+    <string name="level_4">Game 4: Number Puzzle</string>
+    <string name="level_5">Game 5: 4x4 Sudoku</string>
+    <string name="level_6">Game 6: Equation Puzzle</string>
+    <string name="level_7">Game 7: Logic Grid</string>
+    <string name="game_1">Game 1: Mini Maze</string>
+    <string name="game_2">Game 2: Mini Merge</string>
+    <string name="game_3">Game 3: Circuit Connect</string>
+    <string name="game_4">Game 4: Number Puzzle</string>
+    <string name="game_5">Game 5: 4x4 Sudoku</string>
+    <string name="game_6">Game 6: Equation Puzzle</string>
+    <string name="game_7">Game 7: Logic Grid</string>
+    <string name="best_time_format">Best: %1$s</string>
+    <string name="not_played">Not played</string>
+    <string name="completed_count_format">Played %1$d times</string>
     <string name="recipe_progress">Recipe %1$d/%2$d: Make %3$s</string>
     <string name="ingredients_needed">Ingredients needed: %1$s</string>
-    <string name="level_complete">Level Complete!</string>
+    <string name="level_complete">Game Complete!</string>
     <string name="beaker_count" tools:ignore="PluralsCandidate">%1$d/%2$d items</string>
     <string name="timer_text">Time: %1$ds</string>
     <string name="completed">Completed</string>
@@ -64,13 +74,20 @@
     <string name="game_name">Game Name</string>
     <string name="status">Status</string>
     <string name="fastest_time">Fastest Time</string>
-    <string name="level1_full_name">Level 1: Mini Maze</string>
-    <string name="level2_full_name">Level 2: Mini Merge</string>
-    <string name="level3_full_name">Level 3: Circuit Connect</string>
-    <string name="level4_full_name">Level 4: Number Puzzle</string>
-    <string name="level5_full_name">Level 5: 4x4 Sudoku</string>
-    <string name="level6_full_name">Level 6: Equation Puzzle</string>
-    <string name="level7_full_name">Level 7: Logic Grid</string>
+    <string name="game1_full_name">Game 1: Mini Maze</string>
+    <string name="game2_full_name">Game 2: Mini Merge</string>
+    <string name="game3_full_name">Game 3: Circuit Connect</string>
+    <string name="game4_full_name">Game 4: Number Puzzle</string>
+    <string name="game5_full_name">Game 5: 4x4 Sudoku</string>
+    <string name="game6_full_name">Game 6: Equation Puzzle</string>
+    <string name="game7_full_name">Game 7: Logic Grid</string>
+    <string name="level1_full_name">Game 1: Mini Maze</string>
+    <string name="level2_full_name">Game 2: Mini Merge</string>
+    <string name="level3_full_name">Game 3: Circuit Connect</string>
+    <string name="level4_full_name">Game 4: Number Puzzle</string>
+    <string name="level5_full_name">Game 5: 4x4 Sudoku</string>
+    <string name="level6_full_name">Game 6: Equation Puzzle</string>
+    <string name="level7_full_name">Game 7: Logic Grid</string>
     <string name="level1_subtitle">Spatial Navigation</string>
     <string name="level2_subtitle">Ingredient Merging</string>
     <string name="level3_subtitle">Circuit Wiring</string>
@@ -79,6 +96,7 @@
     <string name="level6_subtitle">Math Equations</string>
     <string name="level7_subtitle">Deductive Reasoning</string>
     <string name="level7_instructions">Use the clues to match each person with their unique item.</string>
+    <string name="maze_instructions">Move from the bottom-left to the top-right using the controllers below.</string>
     <string name="select_item">Select Item</string>
     <string name="salad">Salad</string>
     <string name="pizza">Pizza</string>
@@ -111,9 +129,11 @@
     <string name="pause">Pause</string>
     <string name="resume">Resume</string>
     <string name="paused">Paused</string>
-    <string name="level_unlock_toast">Complete Level %1$d to unlock Level %2$d!</string>
-    <string name="restart">Restart Level</string>
+    <string name="game_complete_toast">Game %1$d Complete! Best time: %2$s</string>
+    <string name="level_unlock_toast">Game %1$d complete! You can now play all games.</string>
+    <string name="restart">Restart Game</string>
     <string name="progress_format">Progress: %1$d/7</string>
+    <string name="games_completed_format">Games Completed: %1$d/7</string>
 
     <!-- Shared stats & controls -->
     <string name="moves_default">Moves: 0</string>
@@ -123,6 +143,10 @@
     <string name="slot_empty">\?</string>
 
     <!-- Level 3: Circuit Connect -->
+    <string name="level3_title">Game 3: Circuit Connect</string>
+    <string name="level5_title">Game 5: 4x4 Sudoku</string>
+    <string name="level6_title">Game 6: Equation Puzzle</string>
+    <string name="level7_title">Game 7: Logic Grid</string>
     <string name="circuit_instructions">Tap tiles to rotate wires and power all bulbs from the green power source.</string>
     <string name="bulbs_default">Bulbs: 0/2</string>
     <string name="bulbs_format">Bulbs: %1$d/%2$d</string>
