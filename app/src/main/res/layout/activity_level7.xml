@@ -128,6 +128,7 @@
             <!-- Compact Bottom Number Pad: 1, 2, 3, 4, Erase -->
             <LinearLayout
                 android:id="@+id/numPadLayout"
+                style="?android:attr/buttonBarStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -136,6 +137,7 @@
 
                 <Button
                     android:id="@+id/numPad1"
+                    style="?android:attr/buttonBarButtonStyle"
                     android:layout_width="0dp"
                     android:layout_height="56dp"
                     android:layout_weight="1"
@@ -150,6 +152,7 @@
 
                 <Button
                     android:id="@+id/numPad2"
+                    style="?android:attr/buttonBarButtonStyle"
                     android:layout_width="0dp"
                     android:layout_height="56dp"
                     android:layout_weight="1"
@@ -164,6 +167,7 @@
 
                 <Button
                     android:id="@+id/numPad3"
+                    style="?android:attr/buttonBarButtonStyle"
                     android:layout_width="0dp"
                     android:layout_height="56dp"
                     android:layout_weight="1"
@@ -178,6 +182,7 @@
 
                 <Button
                     android:id="@+id/numPad4"
+                    style="?android:attr/buttonBarButtonStyle"
                     android:layout_width="0dp"
                     android:layout_height="56dp"
                     android:layout_weight="1"
@@ -192,6 +197,7 @@
 
                 <Button
                     android:id="@+id/eraseButton"
+                    style="?android:attr/buttonBarButtonStyle"
                     android:layout_width="0dp"
                     android:layout_height="56dp"
                     android:layout_weight="1.3"

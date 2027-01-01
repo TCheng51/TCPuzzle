@@ -9,7 +9,6 @@
     <string name="level_2">第 2 关</string>
     <string name="level_3">第 3 关</string>
     <string name="level_4">第 4 关</string>
-    <string name="settings_placeholder">设置将会在页面中实现</string>
     <string name="recipe_progress">食谱 %1$d/%2$d：制作 %3$s</string>
     <string name="ingredients_needed">所需材料：%1$s</string>
     <string name="level_complete">关卡完成！</string>
@@ -37,7 +36,6 @@
     <string name="doll">Doll</string>
     <string name="robot">Robot</string>
     <string name="console">Console</string>
-    <string name="select_toy">选择玩具</string>
     <string name="submit">提交</string>
     <string name="try_again">不太对，再试一次！</string>
     <string name="clues_label">线索：</string>
@@ -50,14 +48,16 @@
     <string name="ingredients_add_teapot">材料（加入茶壶）</string>
     <string name="back">返回</string>
     <string name="level1_title">第 1 关：迷你合并</string>
-    <string name="loading_recipe">加载食谱中...</string>
-    <string name="loading">加载中...</string>
+    <string name="loading_recipe">加载食谱中…</string>
+    <string name="loading">加载中…</string>
     <string name="clear">清除</string>
     <string name="beaker_default">0/4 件</string>
     <string name="level2_title">第 2 关：数字游戏</string>
     <string name="shuffle">洗牌</string>
     <string name="timer_default">时间：0秒</string>
-    <string name="seconds">%1$d 秒</string>
+    <plurals name="seconds">
+        <item quantity="other">%1$d 秒</item>
+    </plurals>
     <string name="game_name">游戏名称</string>
     <string name="status">状态</string>
     <string name="fastest_time">最快时间</string>

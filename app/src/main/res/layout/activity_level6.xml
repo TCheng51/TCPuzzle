@@ -143,10 +143,11 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="(("
+                        android:text="@string/equation_open_parens"
                         android:textSize="26sp"
                         android:textStyle="bold"
                         android:textColor="@color/nature_green_dark"
+                        android:paddingStart="0dp"
                         android:paddingEnd="4dp" />
 
                     <Button
@@ -184,11 +185,12 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text=")"
+                        android:text="@string/equation_close_paren"
                         android:textSize="26sp"
                         android:textStyle="bold"
                         android:textColor="@color/nature_green_dark"
-                        android:paddingStart="4dp" />
+                        android:paddingStart="4dp"
+                        android:paddingEnd="0dp" />
                 </LinearLayout>
 
                 <!-- Row 2: [op1] [N2] ) [op2] [N3] -->
@@ -223,7 +225,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text=")"
+                        android:text="@string/equation_close_paren"
                         android:textSize="26sp"
                         android:textStyle="bold"
                         android:textColor="@color/nature_green_dark"
@@ -287,6 +289,7 @@
                 android:textColor="@color/nature_green_dark" />
 
             <LinearLayout
+                style="?android:attr/buttonBarStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -295,10 +298,11 @@
 
                 <Button
                     android:id="@+id/poolNum0"
+                    style="?android:attr/buttonBarButtonStyle"
                     android:layout_width="64dp"
                     android:layout_height="56dp"
                     android:layout_margin="6dp"
-                    android:text="2"
+                    android:text="@string/equation_num_2"
                     android:textSize="22sp"
                     android:textStyle="bold"
                     android:textColor="@color/white"
@@ -307,10 +311,11 @@
 
                 <Button
                     android:id="@+id/poolNum1"
+                    style="?android:attr/buttonBarButtonStyle"
                     android:layout_width="64dp"
                     android:layout_height="56dp"
                     android:layout_margin="6dp"
-                    android:text="3"
+                    android:text="@string/equation_num_3"
                     android:textSize="22sp"
                     android:textStyle="bold"
                     android:textColor="@color/white"
@@ -319,10 +324,11 @@
 
                 <Button
                     android:id="@+id/poolNum2"
+                    style="?android:attr/buttonBarButtonStyle"
                     android:layout_width="64dp"
                     android:layout_height="56dp"
                     android:layout_margin="6dp"
-                    android:text="5"
+                    android:text="@string/equation_num_5"
                     android:textSize="22sp"
                     android:textStyle="bold"
                     android:textColor="@color/white"
@@ -331,10 +337,11 @@
 
                 <Button
                     android:id="@+id/poolNum3"
+                    style="?android:attr/buttonBarButtonStyle"
                     android:layout_width="64dp"
                     android:layout_height="56dp"
                     android:layout_margin="6dp"
-                    android:text="8"
+                    android:text="@string/equation_num_8"
                     android:textSize="22sp"
                     android:textStyle="bold"
                     android:textColor="@color/white"
@@ -353,6 +360,7 @@
                 android:textColor="@color/nature_brown_primary" />
 
             <LinearLayout
+                style="?android:attr/buttonBarStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -361,10 +369,11 @@
 
                 <Button
                     android:id="@+id/opAddButton"
+                    style="?android:attr/buttonBarButtonStyle"
                     android:layout_width="64dp"
                     android:layout_height="52dp"
                     android:layout_margin="6dp"
-                    android:text="+"
+                    android:text="@string/op_add"
                     android:textSize="24sp"
                     android:textStyle="bold"
                     android:textColor="@color/white"
@@ -373,10 +382,11 @@
 
                 <Button
                     android:id="@+id/opSubButton"
+                    style="?android:attr/buttonBarButtonStyle"
                     android:layout_width="64dp"
                     android:layout_height="52dp"
                     android:layout_margin="6dp"
-                    android:text="−"
+                    android:text="@string/op_sub"
                     android:textSize="24sp"
                     android:textStyle="bold"
                     android:textColor="@color/white"
@@ -385,10 +395,11 @@
 
                 <Button
                     android:id="@+id/opMulButton"
+                    style="?android:attr/buttonBarButtonStyle"
                     android:layout_width="64dp"
                     android:layout_height="52dp"
                     android:layout_margin="6dp"
-                    android:text="×"
+                    android:text="@string/op_mul"
                     android:textSize="24sp"
                     android:textStyle="bold"
                     android:textColor="@color/white"
@@ -397,10 +408,11 @@
 
                 <Button
                     android:id="@+id/opDivButton"
+                    style="?android:attr/buttonBarButtonStyle"
                     android:layout_width="64dp"
                     android:layout_height="52dp"
                     android:layout_margin="6dp"
-                    android:text="÷"
+                    android:text="@string/op_div"
                     android:textSize="24sp"
                     android:textStyle="bold"
                     android:textColor="@color/white"
@@ -410,6 +422,7 @@
 
             <!-- Action row: Undo, Clear, Reset -->
             <LinearLayout
+                style="?android:attr/buttonBarStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -418,6 +431,7 @@
 
                 <Button
                     android:id="@+id/undoButton"
+                    style="?android:attr/buttonBarButtonStyle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -432,6 +446,7 @@
 
                 <Button
                     android:id="@+id/clearButton"
+                    style="?android:attr/buttonBarButtonStyle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -447,6 +462,7 @@
 
                 <Button
                     android:id="@+id/resetButton"
+                    style="?android:attr/buttonBarButtonStyle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"

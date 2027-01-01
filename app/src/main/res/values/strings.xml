@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">TCPuzzle</string>
     <string name="quick_start">Quick Start</string>
     <string name="settings">Settings</string>
@@ -9,11 +9,10 @@
     <string name="level_2">Level 2</string>
     <string name="level_3">Level 3</string>
     <string name="level_4">Level 4</string>
-    <string name="settings_placeholder">Settings will be implemented here</string>
     <string name="recipe_progress">Recipe %1$d/%2$d: Make %3$s</string>
     <string name="ingredients_needed">Ingredients needed: %1$s</string>
     <string name="level_complete">Level Complete!</string>
-    <string name="beaker_count">%1$d/%2$d items</string>
+    <string name="beaker_count" tools:ignore="PluralsCandidate">%1$d/%2$d items</string>
     <string name="timer_text">Time: %1$ds</string>
     <string name="completed">Completed</string>
     <string name="you_won">You Won!</string>
@@ -37,7 +36,6 @@
     <string name="doll">Doll</string>
     <string name="robot">Robot</string>
     <string name="console">Console</string>
-    <string name="select_toy">Select Toy</string>
     <string name="submit">Submit</string>
     <string name="try_again">Not quite right. Try again!</string>
     <string name="clues_label">Clues:</string>
@@ -50,14 +48,17 @@
     <string name="ingredients_add_teapot">Ingredients (Add to teapot)</string>
     <string name="back">Back</string>
     <string name="level1_title">Level 1: Mini Merge</string>
-    <string name="loading_recipe">Loading recipe...</string>
-    <string name="loading">Loading...</string>
+    <string name="loading_recipe">Loading recipe…</string>
+    <string name="loading">Loading…</string>
     <string name="clear">Clear</string>
     <string name="beaker_default">0/4 items</string>
     <string name="level2_title">Level 2: Number Puzzle</string>
     <string name="shuffle">Shuffle</string>
     <string name="timer_default">Time: 0s</string>
-    <string name="seconds">%1$d seconds</string>
+    <plurals name="seconds">
+        <item quantity="one">%1$d second</item>
+        <item quantity="other">%1$d seconds</item>
+    </plurals>
     <string name="game_name">Game Name</string>
     <string name="status">Status</string>
     <string name="fastest_time">Fastest Time</string>
@@ -117,7 +118,7 @@
     <string name="bulbs_format">Bulbs: %1$d/%2$d</string>
     <string name="circuit_source_desc">Power source tile</string>
     <string name="circuit_sink_desc">Target bulb tile</string>
-    <string name="circuit_tile_desc">Wire tile at row %1$d column %2$d</string>
+    <string name="circuit_tile_desc" tools:ignore="PluralsCandidate">Wire tile at row %1$d column %2$d</string>
 
     <!-- Level 6: Equation Puzzle -->
     <string name="level_6">Level 6</string>
@@ -134,6 +135,16 @@
     <string name="equation_result_match">= %1$d ✓</string>
     <string name="equation_error_div_zero">Invalid: ÷ 0</string>
     <string name="equation_error_non_integer">Invalid: Remainder</string>
+    <string name="equation_open_parens" translatable="false">((</string>
+    <string name="equation_close_paren" translatable="false">)</string>
+    <string name="equation_num_2" translatable="false">2</string>
+    <string name="equation_num_3" translatable="false">3</string>
+    <string name="equation_num_5" translatable="false">5</string>
+    <string name="equation_num_8" translatable="false">8</string>
+    <string name="op_add" translatable="false">+</string>
+    <string name="op_sub" translatable="false">−</string>
+    <string name="op_mul" translatable="false">×</string>
+    <string name="op_div" translatable="false">÷</string>
 
     <!-- Level 7: 4x4 Sudoku -->
     <string name="level_7">Level 7</string>
@@ -148,7 +159,7 @@
     <string name="digit_3">3</string>
     <string name="digit_4">4</string>
     <string name="erase">Erase</string>
-    <string name="sudoku_cell_desc">Cell row %1$d column %2$d, %3$s</string>
-    <string name="sudoku_cell_locked_desc">Locked clue row %1$d column %2$d, %3$s</string>
-    <string name="sudoku_cell_conflict_desc">Conflict at row %1$d column %2$d, %3$s</string>
+    <string name="sudoku_cell_desc" tools:ignore="PluralsCandidate">Cell row %1$d column %2$d, %3$s</string>
+    <string name="sudoku_cell_locked_desc" tools:ignore="PluralsCandidate">Locked clue row %1$d column %2$d, %3$s</string>
+    <string name="sudoku_cell_conflict_desc" tools:ignore="PluralsCandidate">Conflict at row %1$d column %2$d, %3$s</string>
 </resources>
