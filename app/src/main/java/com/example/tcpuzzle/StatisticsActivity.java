@@ -85,7 +85,7 @@ public class StatisticsActivity extends AppCompatActivity {
             }
 
             if (fastestTime != -1) {
-                timeViews[i].setText(getString(R.string.seconds, fastestTime));
+                timeViews[i].setText(getResources().getQuantityString(R.plurals.seconds, (int) fastestTime, fastestTime));
             } else {
                 timeViews[i].setText("---");
             }

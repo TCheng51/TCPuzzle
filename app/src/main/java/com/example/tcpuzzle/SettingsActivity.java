@@ -85,10 +85,8 @@ public class SettingsActivity extends AppCompatActivity {
 
         updateLanguageSelectionUI(getCurrentLanguageTag());
 
-        backButton.setOnClickListener(v -> {
-            finish();
-            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
-        });
+        backButton.setOnClickListener(v ->
+                ActivityTransitions.finishWithTransition(SettingsActivity.this, android.R.anim.fade_in, android.R.anim.fade_out));
     }
 
     private void applyLanguage(String languageTag) {

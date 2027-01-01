@@ -73,10 +73,8 @@ public class Level4Activity extends GameActivity {
         submitButton.setOnClickListener(v -> checkSolution());
         hintButton.setOnClickListener(v -> showHint());
         restartButton.setOnClickListener(v -> restartLevel());
-        backButton.setOnClickListener(v -> {
-            finish();
-            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
-        });
+        backButton.setOnClickListener(v ->
+                ActivityTransitions.finishWithTransition(Level4Activity.this, android.R.anim.fade_in, android.R.anim.fade_out));
     }
 
     private void loadPuzzle() {

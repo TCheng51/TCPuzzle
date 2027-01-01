@@ -60,10 +60,8 @@ public class Level5Activity extends GameActivity {
         updateUI();
 
         restartButton.setOnClickListener(v -> restartLevel());
-        backButton.setOnClickListener(v -> {
-            finish();
-            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
-        });
+        backButton.setOnClickListener(v ->
+                ActivityTransitions.finishWithTransition(Level5Activity.this, android.R.anim.fade_in, android.R.anim.fade_out));
     }
 
     private void createGrid() {

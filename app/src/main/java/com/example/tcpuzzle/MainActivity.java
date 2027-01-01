@@ -29,20 +29,17 @@ public class MainActivity extends AppCompatActivity {
 
         quickStartButton.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, LevelSelectionActivity.class);
-            startActivity(intent);
-            overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+            ActivityTransitions.startWithTransition(MainActivity.this, intent, R.anim.slide_in_right, R.anim.slide_out_left);
         });
 
         settingsButton.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, SettingsActivity.class);
-            startActivity(intent);
-            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+            ActivityTransitions.startWithTransition(MainActivity.this, intent, android.R.anim.fade_in, android.R.anim.fade_out);
         });
 
         statisticsButton.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, StatisticsActivity.class);
-            startActivity(intent);
-            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+            ActivityTransitions.startWithTransition(MainActivity.this, intent, android.R.anim.fade_in, android.R.anim.fade_out);
         });
     }
 }

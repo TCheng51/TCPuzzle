@@ -45,10 +45,8 @@ public class Level2Activity extends GameActivity {
         createButtons();
         shuffleButton.setOnClickListener(v -> shuffleBoard());
         restartButton.setOnClickListener(v -> restartLevel());
-        backButton.setOnClickListener(v -> {
-            finish();
-            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
-        });
+        backButton.setOnClickListener(v ->
+                ActivityTransitions.finishWithTransition(Level2Activity.this, android.R.anim.fade_in, android.R.anim.fade_out));
     }
 
     private void createButtons() {

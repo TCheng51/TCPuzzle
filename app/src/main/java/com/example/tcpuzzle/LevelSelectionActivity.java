@@ -50,10 +50,8 @@ public class LevelSelectionActivity extends AppCompatActivity {
         progressTextView = findViewById(R.id.progressTextView);
         Button backButton = findViewById(R.id.backButton);
 
-        backButton.setOnClickListener(v -> {
-            finish();
-            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
-        });
+        backButton.setOnClickListener(v ->
+                ActivityTransitions.finishWithTransition(LevelSelectionActivity.this, android.R.anim.fade_in, android.R.anim.fade_out));
 
         Class<?>[] levelActivities = {
                 Level1Activity.class,
@@ -67,10 +65,12 @@ public class LevelSelectionActivity extends AppCompatActivity {
 
         for (int i = 0; i < TOTAL_LEVELS; i++) {
             final Class<?> target = levelActivities[i];
-            levelButtons[i].setOnClickListener(v -> {
-                startActivity(new Intent(LevelSelectionActivity.this, target));
-                overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
-            });
+            levelButtons[i].setOnClickListener(v ->
+                    ActivityTransitions.startWithTransition(
+                            LevelSelectionActivity.this,
+                            new Intent(LevelSelectionActivity.this, target),
+                            R.anim.slide_in_right,
+                            R.anim.slide_out_left));
         }
 
         updateLevelButtons();
@@ -117,7 +117,7 @@ public class LevelSelectionActivity extends AppCompatActivity {
         long fastestTime = stats.getLong("level_" + level + "_fastest_time", -1);
         boolean completed = stats.getBoolean("level_" + level + "_completed", false);
         if (completed) {
-            statusText.setText(getString(R.string.seconds, fastestTime));
+            statusText.setText(getResources().getQuantityString(R.plurals.seconds, (int) fastestTime, fastestTime));
             statusText.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_check, 0, 0, 0);
             statusText.setCompoundDrawablePadding(8);
         } else {

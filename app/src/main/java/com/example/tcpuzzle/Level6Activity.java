@@ -143,10 +143,8 @@ public class Level6Activity extends GameActivity {
 
         resetButton.setOnClickListener(v -> restartLevel());
 
-        backButton.setOnClickListener(v -> {
-            finish();
-            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
-        });
+        backButton.setOnClickListener(v ->
+                ActivityTransitions.finishWithTransition(Level6Activity.this, android.R.anim.fade_in, android.R.anim.fade_out));
     }
 
     private void onOperatorClick(char op) {

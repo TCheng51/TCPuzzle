@@ -69,10 +69,8 @@ public class Level3Activity extends GameActivity {
         rightButton.setOnClickListener(v -> movePlayer(1));
         pauseButton.setOnClickListener(v -> togglePause());
         restartButton.setOnClickListener(v -> restartLevel());
-        backButton.setOnClickListener(v -> {
-            finish();
-            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
-        });
+        backButton.setOnClickListener(v ->
+                ActivityTransitions.finishWithTransition(Level3Activity.this, android.R.anim.fade_in, android.R.anim.fade_out));
 
         startTimer();
     }

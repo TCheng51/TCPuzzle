@@ -62,10 +62,8 @@ public class Level1Activity extends GameActivity {
         mergeButton.setOnClickListener(v -> handleMix());
         clearButton.setOnClickListener(v -> handleClear());
         restartButton.setOnClickListener(v -> restartLevel());
-        backButton.setOnClickListener(v -> {
-            finish();
-            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
-        });
+        backButton.setOnClickListener(v ->
+                ActivityTransitions.finishWithTransition(Level1Activity.this, android.R.anim.fade_in, android.R.anim.fade_out));
 
         if (getSharedPreferences("TCPuzzleStats", MODE_PRIVATE).getBoolean("level_1_in_progress", false)) {
             restoreState();
