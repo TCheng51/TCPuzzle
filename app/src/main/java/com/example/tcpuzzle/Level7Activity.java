@@ -105,11 +105,11 @@ public class Level7Activity extends GameActivity {
         if (isLevelWon) {
             return;
         }
-        if (hintsShown < currentPuzzle.hints.length) {
-            hintTextView.setText(currentPuzzle.hints[hintsShown]);
+        if (hintsShown < currentPuzzle.hintResIds.length) {
+            hintTextView.setText(currentPuzzle.hintResIds[hintsShown]);
             hintsShown++;
         } else {
-            Toast.makeText(this, "No more hints available.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.toast_no_more_hints, Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -126,7 +126,7 @@ public class Level7Activity extends GameActivity {
         // Check if all items are selected
         for (String selection : selections) {
             if (selection.equals(selectItemStr)) {
-                Toast.makeText(this, "Please assign an item to every kid!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.toast_assign_all, Toast.LENGTH_SHORT).show();
                 return;
             }
         }
@@ -135,7 +135,7 @@ public class Level7Activity extends GameActivity {
         for (int i = 0; i < selections.length; i++) {
             for (int j = i + 1; j < selections.length; j++) {
                 if (selections[i].equals(selections[j])) {
-                    Toast.makeText(this, "Each kid must have a different item!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, R.string.toast_unique_items, Toast.LENGTH_SHORT).show();
                     return;
                 }
             }
@@ -155,7 +155,7 @@ public class Level7Activity extends GameActivity {
             vibrateSuccess();
             Toast.makeText(this, R.string.level_complete, Toast.LENGTH_LONG).show();
             saveStats();
-            clearSavedState(); // Bug 7: clear saved state after completion
+            clearSavedState();
             handler.postDelayed(this::finish, 1000);
         } else {
             playFailSound();
@@ -167,8 +167,6 @@ public class Level7Activity extends GameActivity {
     private void saveStats() {
         saveLevelStats(7, startTime);
     }
-
-    // Bug 7: Mid-game save / restore
 
     private void saveGameState() {
         SharedPreferences prefs = getSharedPreferences("TCPuzzleStats", MODE_PRIVATE);
@@ -222,7 +220,7 @@ public class Level7Activity extends GameActivity {
     }
 
     private int getPuzzleIndex(LogicPuzzle.Puzzle puzzle) {
-        for (int i = 0; i < 2; i++) {
+        for (int i = 0; i < LogicPuzzle.getPuzzleCount(); i++) {
             if (LogicPuzzle.getPuzzle(i) == puzzle) {
                 return i;
             }

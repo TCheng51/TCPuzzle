@@ -15,7 +15,6 @@ import androidx.appcompat.app.AppCompatActivity;
 public abstract class GameActivity extends AppCompatActivity {
 
     private static final String SETTINGS_PREFS = "TCPuzzleSettings";
-    private static final String STATS_PREFS = "TCPuzzleStats";
 
     private SoundPool soundPool;
     private int mergeSoundId = 0;
@@ -46,17 +45,6 @@ public abstract class GameActivity extends AppCompatActivity {
         if (progressStore != null) {
             progressStore.recordGameCompletion(level, (int) elapsedSeconds, System.currentTimeMillis());
         }
-        // Legacy keys maintained for backward compatibility during transition
-        SharedPreferences stats = getSharedPreferences(STATS_PREFS, MODE_PRIVATE);
-        String levelKey = "level_" + level;
-        SharedPreferences.Editor editor = stats.edit()
-                .putBoolean(levelKey + "_completed", true);
-
-        long fastestTime = stats.getLong(levelKey + "_fastest_time", -1);
-        if (fastestTime == -1 || elapsedSeconds < fastestTime) {
-            editor.putLong(levelKey + "_fastest_time", elapsedSeconds);
-        }
-        editor.apply();
     }
 
     private void loadSettings() {

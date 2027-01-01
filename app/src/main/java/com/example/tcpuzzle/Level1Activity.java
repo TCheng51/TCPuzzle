@@ -296,7 +296,7 @@ public class Level1Activity extends GameActivity {
     protected void onPause() {
         super.onPause();
         stopTimer(); // stop timer when app goes to background
-        if (!isLevelWon && paused) {
+        if (!isLevelWon) {
             saveGameState();
         }
     }

@@ -137,14 +137,14 @@ public class Level2Activity extends GameActivity {
         String ingredient = availableIngredients.get(index);
 
         if (beakerContentsList.size() >= MAX_BEAKER_SIZE) {
-            Toast.makeText(this, "Beaker is full! Max 4 items.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.toast_beaker_full, Toast.LENGTH_SHORT).show();
             return;
         }
 
         beakerContentsList.add(ingredient);
         updateBeakerDisplay();
 
-        Toast.makeText(this, "Added " + ingredient + " to beaker", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, getString(R.string.toast_added_to_beaker, ingredient), Toast.LENGTH_SHORT).show();
     }
 
     private void handleMix() {
@@ -154,12 +154,12 @@ public class Level2Activity extends GameActivity {
         if (beakerContentsList.isEmpty()) {
             playFailSound();
             vibrateError();
-            Toast.makeText(this, "Beaker is empty! Add ingredients first.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.toast_beaker_empty, Toast.LENGTH_SHORT).show();
             return;
         }
 
         if (beakerContentsList.size() < 2) {
-            Toast.makeText(this, "Need at least 2 ingredients to mix!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.toast_need_two_ingredients, Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -167,7 +167,7 @@ public class Level2Activity extends GameActivity {
         if (result == null) {
             playFailSound();
             vibrateError();
-            Toast.makeText(this, "These ingredients don't combine well!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.toast_bad_combination, Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -179,7 +179,7 @@ public class Level2Activity extends GameActivity {
             playWinSound();
             vibrateSuccess();
 
-            Toast.makeText(this, "Mixed into: " + result, Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.toast_mixed_into, result), Toast.LENGTH_SHORT).show();
             checkRecipeCompletion(result);
         } else {
             // Intermediate step, e.g. Coffee Milk for the Latte.
@@ -188,7 +188,7 @@ public class Level2Activity extends GameActivity {
             updateBeakerDisplay();
             playMergeSound();
             vibrateSuccess();
-            Toast.makeText(this, "Created " + result + "! Keep going.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.toast_created, result), Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -198,7 +198,7 @@ public class Level2Activity extends GameActivity {
         }
         beakerContentsList.clear();
         updateBeakerDisplay();
-        Toast.makeText(this, "Beaker cleared", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, R.string.toast_beaker_cleared, Toast.LENGTH_SHORT).show();
     }
 
     private void updateBeakerDisplay() {
@@ -231,13 +231,13 @@ public class Level2Activity extends GameActivity {
         if (result.equals(currentRecipe.getResult())) {
             isTransitioning = true;
             completedRecipes++;
-            Toast.makeText(this, "Recipe " + completedRecipes + "/" + RECIPES_TO_COMPLETE + " Complete!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.toast_recipe_complete, completedRecipes, RECIPES_TO_COMPLETE), Toast.LENGTH_SHORT).show();
 
             handler.postDelayed(() -> {
                 if (completedRecipes >= RECIPES_TO_COMPLETE) {
                     isLevelCompleted = true;
                     statusText.setText(R.string.level_complete);
-                    Toast.makeText(this, getString(R.string.level_complete) + " You made " + RECIPES_TO_COMPLETE + " recipes!", Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, getString(R.string.toast_level_complete_recipes, RECIPES_TO_COMPLETE), Toast.LENGTH_LONG).show();
                     saveStats();
                     clearSavedState();
                     handler.postDelayed(this::finish, 1000);

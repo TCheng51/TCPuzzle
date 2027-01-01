@@ -190,4 +190,31 @@
     <string name="sudoku_cell_desc" tools:ignore="PluralsCandidate">Cell row %1$d column %2$d, %3$s</string>
     <string name="sudoku_cell_locked_desc" tools:ignore="PluralsCandidate">Locked clue row %1$d column %2$d, %3$s</string>
     <string name="sudoku_cell_conflict_desc" tools:ignore="PluralsCandidate">Conflict at row %1$d column %2$d, %3$s</string>
+
+    <!-- Level 7: Logic Grid hints -->
+    <string name="hint_toys_intro">Every kid got a different toy.</string>
+    <string name="hint_toys_1">Ben has the Doll.</string>
+    <string name="hint_toys_2">The kid with the Console is Dana.</string>
+    <string name="hint_toys_3">Amy does not have the Robot or the Console.</string>
+    <string name="hint_toys_4">Cody\'s toy is not the Bike.</string>
+    <string name="hint_lunch_intro">Each friend ordered a different lunch.</string>
+    <string name="hint_lunch_1">Ben ordered the Pizza.</string>
+    <string name="hint_lunch_2">Cody ordered the Sushi.</string>
+    <string name="hint_lunch_3">Amy did not order the Taco.</string>
+    <string name="hint_lunch_4">Dana did not order the Salad.</string>
+
+    <!-- Toast messages -->
+    <string name="toast_no_more_hints">No more hints available.</string>
+    <string name="toast_assign_all">Please assign an item to every kid!</string>
+    <string name="toast_unique_items">Each kid must have a different item!</string>
+    <string name="toast_beaker_full">Beaker is full! Max 4 items.</string>
+    <string name="toast_added_to_beaker">Added %1$s to beaker</string>
+    <string name="toast_beaker_empty">Beaker is empty! Add ingredients first.</string>
+    <string name="toast_need_two_ingredients">Need at least 2 ingredients to mix!</string>
+    <string name="toast_bad_combination">These ingredients don\'t combine well!</string>
+    <string name="toast_mixed_into">Mixed into: %1$s</string>
+    <string name="toast_created">Created %1$s! Keep going.</string>
+    <string name="toast_beaker_cleared">Beaker cleared</string>
+    <string name="toast_recipe_complete">Recipe %1$d/%2$d Complete!</string>
+    <string name="toast_level_complete_recipes">You made %1$d recipes!</string>
 </resources>

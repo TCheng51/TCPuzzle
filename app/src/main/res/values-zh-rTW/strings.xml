@@ -172,4 +172,31 @@
     <string name="sudoku_cell_desc">第 %1$d 行第 %2$d 列，%3$s</string>
     <string name="sudoku_cell_locked_desc">固定線索第 %1$d 行第 %2$d 列，%3$s</string>
     <string name="sudoku_cell_conflict_desc">第 %1$d 行第 %2$d 列衝突，%3$s</string>
+
+    <!-- Level 7: Logic Grid hints -->
+    <string name="hint_toys_intro">每個孩子都得到了一個不同的玩具。</string>
+    <string name="hint_toys_1">Ben 有 Doll。</string>
+    <string name="hint_toys_2">有 Console 的孩子是 Dana。</string>
+    <string name="hint_toys_3">Amy 沒有 Robot 或 Console。</string>
+    <string name="hint_toys_4">Cody 的玩具不是 Bike。</string>
+    <string name="hint_lunch_intro">每個朋友都訂了一份不同的午餐。</string>
+    <string name="hint_lunch_1">Ben 訂了義大利麵。</string>
+    <string name="hint_lunch_2">Cody 訂了壽司。</string>
+    <string name="hint_lunch_3">Amy 沒有訂墨西哥捲餅。</string>
+    <string name="hint_lunch_4">Dana 沒有訂沙拉。</string>
+
+    <!-- Toast messages -->
+    <string name="toast_no_more_hints">沒有更多提示了。</string>
+    <string name="toast_assign_all">請為每個孩子分配一個物品！</string>
+    <string name="toast_unique_items">每個孩子必須有不同的物品！</string>
+    <string name="toast_beaker_full">茶壺已滿！最多 4 件物品。</string>
+    <string name="toast_added_to_beaker">已將 %1$s 加入茶壺</string>
+    <string name="toast_beaker_empty">茶壺是空的！請先添加材料。</string>
+    <string name="toast_need_two_ingredients">需要至少 2 種材料才能混合！</string>
+    <string name="toast_bad_combination">這些材料無法結合！</string>
+    <string name="toast_mixed_into">混合成：%1$s</string>
+    <string name="toast_created">創建了 %1$s！繼續吧。</string>
+    <string name="toast_beaker_cleared">茶壺已清空</string>
+    <string name="toast_recipe_complete">食譜 %1$d/%2$d 完成！</string>
+    <string name="toast_level_complete_recipes">您製作了 %1$d 個食譜！</string>
 </resources>
