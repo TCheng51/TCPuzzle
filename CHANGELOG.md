@@ -2,7 +2,7 @@
 
 All notable changes to the **TCPuzzle** project will be documented in this file.
 
-## [1.4.0] - 2026-01-01
+## [1.4.0] - 2027-01-01
 
 ### Changed
 
