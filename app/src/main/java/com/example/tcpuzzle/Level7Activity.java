@@ -1,15 +1,12 @@
 package com.example.tcpuzzle;
 
 import android.content.SharedPreferences;
-import android.graphics.Color;
-import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.view.Gravity;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
-import android.widget.GridLayout;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -17,22 +14,23 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Level7Activity extends GameActivity {
 
-    private static final String STATS_PREFS = "TCPuzzleStats";
-    private static final int LEVEL_NUMBER = 7;
-
-    private final SudokuState state = new SudokuState();
-    private final TextView[] cellViews = new TextView[SudokuState.CELL_COUNT];
-
-    private GridLayout sudokuGrid;
-    private TextView timerText;
-    private TextView movesText;
-    private TextView conflictText;
-
+    private LogicPuzzle.Puzzle currentPuzzle;
+    private Spinner[] personSpinners;
+    private TextView[] clueViews;
+    private TextView storyTextView;
+    private TextView hintTextView;
+    private Button submitButton;
+    private Button hintButton;
+    private Button backButton;
+    private int hintsShown;
     private long startTime;
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private Runnable timerRunnable;
+    private boolean isLevelWon = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,294 +42,209 @@ public class Level7Activity extends GameActivity {
             return insets;
         });
 
-        sudokuGrid = findViewById(R.id.sudokuGrid);
-        timerText = findViewById(R.id.timerText);
-        movesText = findViewById(R.id.movesText);
-        conflictText = findViewById(R.id.conflictText);
-        Button resetButton = findViewById(R.id.resetButton);
-        Button backButton = findViewById(R.id.backButton);
+        personSpinners = new Spinner[]{
+                findViewById(R.id.amySpinner),
+                findViewById(R.id.benSpinner),
+                findViewById(R.id.codySpinner),
+                findViewById(R.id.danaSpinner)
+        };
+        clueViews = new TextView[]{
+                findViewById(R.id.clue1),
+                findViewById(R.id.clue2),
+                findViewById(R.id.clue3),
+                findViewById(R.id.clue4)
+        };
+        storyTextView = findViewById(R.id.storyTextView);
+        hintTextView = findViewById(R.id.hintTextView);
+        submitButton = findViewById(R.id.submitButton);
+        hintButton = findViewById(R.id.hintButton);
+        backButton = findViewById(R.id.backButton);
+        Button restartButton = findViewById(R.id.restartButton);
 
-        state.setOnLevelComplete(this::onLevelComplete);
-
-        if (getSharedPreferences(STATS_PREFS, MODE_PRIVATE).getBoolean("level_7_in_progress", false)) {
+        if (getSharedPreferences("TCPuzzleStats", MODE_PRIVATE).getBoolean("level_7_in_progress", false)) {
             restoreState();
         } else {
-            state.reset();
+            currentPuzzle = LogicPuzzle.randomPuzzle();
+            loadPuzzle();
+            setupSpinners();
             startTime = System.currentTimeMillis();
         }
 
-        createGrid();
-        setupNumberPad();
-        updateUI();
-
-        resetButton.setOnClickListener(v -> restartLevel());
+        submitButton.setOnClickListener(v -> checkSolution());
+        hintButton.setOnClickListener(v -> showHint());
+        restartButton.setOnClickListener(v -> restartLevel());
         backButton.setOnClickListener(v ->
                 ActivityTransitions.finishWithTransition(Level7Activity.this, android.R.anim.fade_in, android.R.anim.fade_out));
     }
 
-    private void createGrid() {
-        sudokuGrid.removeAllViews();
-        float density = getResources().getDisplayMetrics().density;
-        int thin = Math.round(1f * density);
-        int thick = Math.round(3f * density);
-        int size = SudokuState.GRID_SIZE;
+    private void loadPuzzle() {
+        storyTextView.setText(currentPuzzle.storyRes);
+        for (int i = 0; i < clueViews.length; i++) {
+            clueViews[i].setText(currentPuzzle.clueResIds[i]);
+        }
+        hintTextView.setText("");
+        hintsShown = 0;
+    }
 
-        for (int i = 0; i < SudokuState.CELL_COUNT; i++) {
-            final int index = i;
-            int row = i / size;
-            int col = i % size;
+    private void setupSpinners() {
+        List<String> items = new ArrayList<>();
+        items.add(getString(R.string.select_item));
+        for (int itemResId : currentPuzzle.itemResIds) {
+            items.add(getString(itemResId));
+        }
 
-            TextView cell = new TextView(this);
-            GridLayout.LayoutParams params = new GridLayout.LayoutParams(
-                    GridLayout.spec(row, 1f),
-                    GridLayout.spec(col, 1f)
-            );
-            params.width = 0;
-            params.height = 0;
-            params.setMargins(
-                    col == 2 ? thick : thin,
-                    row == 2 ? thick : thin,
-                    col == 1 ? thick : thin,
-                    row == 1 ? thick : thin
-            );
-            cell.setLayoutParams(params);
-            cell.setGravity(Gravity.CENTER);
-            cell.setTextSize(28f);
-            cell.setClickable(true);
-            cell.setFocusable(true);
-            cell.setOnClickListener(v -> onCellClick(index));
-            cellViews[i] = cell;
-            sudokuGrid.addView(cell);
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, items);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+
+        for (Spinner spinner : personSpinners) {
+            spinner.setAdapter(adapter);
         }
     }
 
-    private void setupNumberPad() {
-        int[] padIds = {R.id.numPad1, R.id.numPad2, R.id.numPad3, R.id.numPad4};
-        for (int i = 0; i < padIds.length; i++) {
-            final int digit = i + 1;
-            findViewById(padIds[i]).setOnClickListener(v -> onDigitInput(digit));
+    private void showHint() {
+        if (isLevelWon) {
+            return;
         }
-        findViewById(R.id.eraseButton).setOnClickListener(v -> onErase());
-    }
-
-    private void onCellClick(int index) {
-        if (state.selectCell(index)) {
-            updateUI();
-        }
-    }
-
-    private void onDigitInput(int digit) {
-        if (state.setSelectedValue(digit)) {
-            if (state.getConflictCount() > 0) {
-                playFailSound();
-                vibrateError();
-            } else {
-                playMergeSound();
-            }
-            updateUI();
-        }
-    }
-
-    private void onErase() {
-        if (state.eraseSelected()) {
-            updateUI();
-        }
-    }
-
-    private void updateUI() {
-        float density = getResources().getDisplayMetrics().density;
-        int selected = state.getSelectedCell();
-
-        for (int i = 0; i < SudokuState.CELL_COUNT; i++) {
-            TextView cell = cellViews[i];
-            int val = state.getValue(i);
-            boolean locked = state.isLocked(i);
-            boolean conflict = state.hasConflict(i);
-            boolean isSelected = i == selected;
-            boolean related = !isSelected && state.isHighlightedWithSelection(i);
-
-            cell.setText(val == 0 ? "" : String.valueOf(val));
-            cell.setTypeface(null, locked ? Typeface.BOLD : Typeface.NORMAL);
-            cell.setContentDescription(getCellDescription(i, val, locked, conflict));
-
-            // Background color precedence: Selected > Conflict > Related > Locked > Editable
-            int bgColor;
-            if (isSelected && conflict) {
-                bgColor = Color.parseColor("#FFCDD2");
-            } else if (isSelected) {
-                bgColor = Color.parseColor("#FFF59D");
-            } else if (conflict) {
-                bgColor = Color.parseColor("#FFEBEE");
-            } else if (related) {
-                bgColor = locked ? Color.parseColor("#D7E8D4") : Color.parseColor("#E8F5E9");
-            } else if (locked) {
-                bgColor = Color.parseColor("#E0D6CE");
-            } else {
-                bgColor = Color.parseColor("#FFFFFF");
-            }
-
-            // Text color
-            int textColor;
-            if (conflict) {
-                textColor = Color.parseColor("#C62828");
-            } else if (locked) {
-                textColor = Color.parseColor("#1C2819");
-            } else {
-                textColor = Color.parseColor("#1565C0");
-            }
-            cell.setTextColor(textColor);
-
-            GradientDrawable bg = new GradientDrawable();
-            bg.setColor(bgColor);
-            if (isSelected) {
-                bg.setStroke(Math.round(3f * density), Color.parseColor("#F57F17"));
-            } else if (conflict) {
-                bg.setStroke(Math.round(2f * density), Color.parseColor("#D32F2F"));
-            }
-            cell.setBackground(bg);
-        }
-
-        timerText.setText(getString(R.string.timer_text, state.getTimerSeconds()));
-        movesText.setText(getString(R.string.moves_format, state.getMoveCount()));
-
-        int conflicts = state.getConflictCount();
-        if (conflicts > 0) {
-            conflictText.setText(getString(R.string.sudoku_conflicts_format, conflicts));
-            conflictText.setTextColor(Color.parseColor("#C62828"));
+        if (hintsShown < currentPuzzle.hints.length) {
+            hintTextView.setText(currentPuzzle.hints[hintsShown]);
+            hintsShown++;
         } else {
-            conflictText.setText(getString(R.string.sudoku_filled_format,
-                    state.getFilledCount(), SudokuState.CELL_COUNT));
-            conflictText.setTextColor(Color.parseColor("#2E7D32"));
+            Toast.makeText(this, "No more hints available.", Toast.LENGTH_SHORT).show();
         }
     }
 
-    private String getCellDescription(int index, int val, boolean locked, boolean conflict) {
-        int r = (index / SudokuState.GRID_SIZE) + 1;
-        int c = (index % SudokuState.GRID_SIZE) + 1;
-        String valueStr = val == 0 ? getString(R.string.empty) : String.valueOf(val);
-        if (conflict) {
-            return getString(R.string.sudoku_cell_conflict_desc, r, c, valueStr);
+    private void checkSolution() {
+        if (isLevelWon) {
+            return;
         }
-        if (locked) {
-            return getString(R.string.sudoku_cell_locked_desc, r, c, valueStr);
+        String selectItemStr = getString(R.string.select_item);
+        String[] selections = new String[personSpinners.length];
+        for (int i = 0; i < personSpinners.length; i++) {
+            selections[i] = personSpinners[i].getSelectedItem().toString();
         }
-        return getString(R.string.sudoku_cell_desc, r, c, valueStr);
-    }
 
-    private void onLevelComplete() {
-        stopTimer();
-        playWinSound();
-        vibrateSuccess();
-        saveLevelStats(LEVEL_NUMBER, startTime);
-        clearSavedState();
-        Toast.makeText(this, R.string.level_complete, Toast.LENGTH_LONG).show();
-        handler.postDelayed(this::finish, 1000);
-    }
+        // Check if all items are selected
+        for (String selection : selections) {
+            if (selection.equals(selectItemStr)) {
+                Toast.makeText(this, "Please assign an item to every kid!", Toast.LENGTH_SHORT).show();
+                return;
+            }
+        }
 
-    private void startTimer() {
-        stopTimer();
-        timerRunnable = new Runnable() {
-            @Override
-            public void run() {
-                if (state.isCompleted()) {
+        // Check if items are unique
+        for (int i = 0; i < selections.length; i++) {
+            for (int j = i + 1; j < selections.length; j++) {
+                if (selections[i].equals(selections[j])) {
+                    Toast.makeText(this, "Each kid must have a different item!", Toast.LENGTH_SHORT).show();
                     return;
                 }
-                int elapsed = (int) Math.max(0L, (System.currentTimeMillis() - startTime) / 1000);
-                state.setTimerSeconds(elapsed);
-                timerText.setText(getString(R.string.timer_text, state.getTimerSeconds()));
-                handler.postDelayed(this, 1000);
             }
-        };
-        handler.post(timerRunnable);
-    }
+        }
 
-    private void stopTimer() {
-        if (timerRunnable != null) {
-            handler.removeCallbacks(timerRunnable);
+        boolean isCorrect = true;
+        for (int i = 0; i < personSpinners.length; i++) {
+            if (!selections[i].equals(getString(currentPuzzle.solutionResIds[i]))) {
+                isCorrect = false;
+                break;
+            }
+        }
+
+        if (isCorrect) {
+            isLevelWon = true;
+            playWinSound();
+            vibrateSuccess();
+            Toast.makeText(this, R.string.level_complete, Toast.LENGTH_LONG).show();
+            saveStats();
+            clearSavedState(); // Bug 7: clear saved state after completion
+            handler.postDelayed(this::finish, 1000);
+        } else {
+            playFailSound();
+            vibrateError();
+            Toast.makeText(this, R.string.try_again, Toast.LENGTH_SHORT).show();
         }
     }
 
-    private void restartLevel() {
-        handler.removeCallbacksAndMessages(null);
-        state.reset();
-        startTime = System.currentTimeMillis();
-        clearSavedState();
-        updateUI();
-        startTimer();
+    private void saveStats() {
+        saveLevelStats(7, startTime);
     }
+
+    // Bug 7: Mid-game save / restore
 
     private void saveGameState() {
-        StringBuilder sb = new StringBuilder();
-        int[] board = state.getBoard();
-        for (int i = 0; i < board.length; i++) {
-            if (i > 0) {
-                sb.append(",");
-            }
-            sb.append(board[i]);
+        SharedPreferences prefs = getSharedPreferences("TCPuzzleStats", MODE_PRIVATE);
+        SharedPreferences.Editor editor = prefs.edit();
+        editor.putBoolean("level_7_in_progress", true);
+        editor.putLong("level_7_saved_start_time", startTime);
+
+        // Save puzzle index and spinner selections
+        int puzzleIndex = getPuzzleIndex(currentPuzzle);
+        editor.putInt("level_7_saved_puzzle_index", puzzleIndex);
+
+        for (int i = 0; i < personSpinners.length; i++) {
+            editor.putInt("level_7_saved_spinner_" + i, personSpinners[i].getSelectedItemPosition());
         }
-        long elapsedMs = Math.max(0L, System.currentTimeMillis() - startTime);
-        getSharedPreferences(STATS_PREFS, MODE_PRIVATE)
-                .edit()
-                .putBoolean("level_7_in_progress", true)
-                .putString("level_7_saved_board", sb.toString())
-                .putInt("level_7_saved_moves", state.getMoveCount())
-                .putLong("level_7_saved_elapsed_ms", elapsedMs)
-                .apply();
+
+        editor.apply();
     }
 
     private void restoreState() {
-        SharedPreferences prefs = getSharedPreferences(STATS_PREFS, MODE_PRIVATE);
-        String savedBoard = prefs.getString("level_7_saved_board", null);
-        int savedMoves = prefs.getInt("level_7_saved_moves", 0);
-        long savedElapsedMs = prefs.getLong("level_7_saved_elapsed_ms", 0L);
-        startTime = System.currentTimeMillis() - savedElapsedMs;
-
-        if (savedBoard != null) {
-            String[] parts = savedBoard.split(",", -1);
-            if (parts.length == SudokuState.CELL_COUNT) {
-                try {
-                    int[] board = new int[SudokuState.CELL_COUNT];
-                    for (int i = 0; i < board.length; i++) {
-                        board[i] = Integer.parseInt(parts[i].trim());
-                    }
-                    state.restoreState(board, savedMoves, (int) (savedElapsedMs / 1000));
-                    if (state.isCompleted()) {
-                        state.reset();
-                        startTime = System.currentTimeMillis();
-                    }
-                    return;
-                } catch (NumberFormatException ignored) {
-                    // Fall through to reset
-                }
-            }
+        SharedPreferences prefs = getSharedPreferences("TCPuzzleStats", MODE_PRIVATE);
+        if (!prefs.getBoolean("level_7_in_progress", false)) {
+            return;
         }
-        state.reset();
-        startTime = System.currentTimeMillis();
+
+        // Restore startTime
+        startTime = prefs.getLong("level_7_saved_start_time", System.currentTimeMillis());
+
+        // Restore puzzle
+        int puzzleIndex = prefs.getInt("level_7_saved_puzzle_index", 0);
+        currentPuzzle = LogicPuzzle.getPuzzle(puzzleIndex);
+        loadPuzzle();
+        setupSpinners();
+
+        // Restore spinner selections
+        for (int i = 0; i < personSpinners.length; i++) {
+            int savedPosition = prefs.getInt("level_7_saved_spinner_" + i, 0);
+            personSpinners[i].setSelection(savedPosition);
+        }
     }
 
     private void clearSavedState() {
-        getSharedPreferences(STATS_PREFS, MODE_PRIVATE)
-                .edit()
-                .remove("level_7_in_progress")
-                .remove("level_7_saved_board")
-                .remove("level_7_saved_moves")
-                .remove("level_7_saved_elapsed_ms")
-                .apply();
+        SharedPreferences prefs = getSharedPreferences("TCPuzzleStats", MODE_PRIVATE);
+        SharedPreferences.Editor editor = prefs.edit();
+        editor.remove("level_7_in_progress");
+        editor.remove("level_7_saved_start_time");
+        editor.remove("level_7_saved_puzzle_index");
+        for (int i = 0; i < 4; i++) {
+            editor.remove("level_7_saved_spinner_" + i);
+        }
+        editor.apply();
     }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-        if (!state.isCompleted()) {
-            startTimer();
+    private int getPuzzleIndex(LogicPuzzle.Puzzle puzzle) {
+        for (int i = 0; i < 2; i++) {
+            if (LogicPuzzle.getPuzzle(i) == puzzle) {
+                return i;
+            }
         }
+        return 0;
+    }
+
+    private void restartLevel() {
+        // Reset puzzle and spinners
+        handler.removeCallbacksAndMessages(null);
+        isLevelWon = false;
+        currentPuzzle = LogicPuzzle.randomPuzzle();
+        loadPuzzle();
+        setupSpinners();
+        startTime = System.currentTimeMillis();
+        clearSavedState();
     }
 
     @Override
     protected void onPause() {
         super.onPause();
-        stopTimer();
-        if (!state.isCompleted()) {
+        if (!isLevelWon) {
             saveGameState();
         }
     }
@@ -339,7 +252,6 @@ public class Level7Activity extends GameActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        stopTimer();
         handler.removeCallbacksAndMessages(null);
     }
 }

@@ -4,30 +4,17 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
-import android.widget.Spinner;
-import android.widget.TextView;
+import android.widget.GridLayout;
 import android.widget.Toast;
 
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
-
-import java.util.ArrayList;
-import java.util.List;
+import java.util.stream.IntStream;
 
 public class Level4Activity extends GameActivity {
 
-    private LogicPuzzle.Puzzle currentPuzzle;
-    private Spinner[] personSpinners;
-    private TextView[] clueViews;
-    private TextView storyTextView;
-    private TextView hintTextView;
-    private Button submitButton;
-    private Button hintButton;
-    private Button backButton;
-    private int hintsShown;
+    private GridLayout puzzleGrid;
+    private Board board = new Board();
+    private final Button[] buttons = new Button[9];
     private long startTime;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private boolean isLevelWon = false;
@@ -36,207 +23,158 @@ public class Level4Activity extends GameActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_level4);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.level4), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.level4), (v, insets) -> {
+            androidx.core.graphics.Insets systemBars = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
 
-        personSpinners = new Spinner[]{
-                findViewById(R.id.amySpinner),
-                findViewById(R.id.benSpinner),
-                findViewById(R.id.codySpinner),
-                findViewById(R.id.danaSpinner)
-        };
-        clueViews = new TextView[]{
-                findViewById(R.id.clue1),
-                findViewById(R.id.clue2),
-                findViewById(R.id.clue3),
-                findViewById(R.id.clue4)
-        };
-        storyTextView = findViewById(R.id.storyTextView);
-        hintTextView = findViewById(R.id.hintTextView);
-        submitButton = findViewById(R.id.submitButton);
-        hintButton = findViewById(R.id.hintButton);
-        backButton = findViewById(R.id.backButton);
+        puzzleGrid = findViewById(R.id.puzzleGrid);
+        Button shuffleButton = findViewById(R.id.shuffleButton);
         Button restartButton = findViewById(R.id.restartButton);
+        Button backButton = findViewById(R.id.backButton);
 
         if (getSharedPreferences("TCPuzzleStats", MODE_PRIVATE).getBoolean("level_4_in_progress", false)) {
             restoreState();
         } else {
-            currentPuzzle = LogicPuzzle.randomPuzzle();
-            loadPuzzle();
-            setupSpinners();
+            board.reset();
+            board.shuffle();
             startTime = System.currentTimeMillis();
         }
 
-        submitButton.setOnClickListener(v -> checkSolution());
-        hintButton.setOnClickListener(v -> showHint());
+        createButtons();
+        shuffleButton.setOnClickListener(v -> shuffleBoard());
         restartButton.setOnClickListener(v -> restartLevel());
         backButton.setOnClickListener(v ->
                 ActivityTransitions.finishWithTransition(Level4Activity.this, android.R.anim.fade_in, android.R.anim.fade_out));
     }
 
-    private void loadPuzzle() {
-        storyTextView.setText(currentPuzzle.storyRes);
-        for (int i = 0; i < clueViews.length; i++) {
-            clueViews[i].setText(currentPuzzle.clueResIds[i]);
-        }
-        hintTextView.setText("");
-        hintsShown = 0;
+    private void createButtons() {
+        puzzleGrid.removeAllViews();
+        IntStream.range(0, 9).forEach(i -> {
+            Button btn = new Button(this);
+            GridLayout.LayoutParams params = new GridLayout.LayoutParams(
+                    GridLayout.spec(i / 3, 1f),
+                    GridLayout.spec(i % 3, 1f)
+            );
+            params.width = 0;
+            params.height = 0;
+            params.setMargins(6, 6, 6, 6);
+            btn.setLayoutParams(params);
+            btn.setPadding(0, 0, 0, 0);
+            btn.setTextSize(28);
+            btn.setTypeface(btn.getTypeface(), android.graphics.Typeface.BOLD);
+            btn.setTextColor(android.graphics.Color.WHITE);
+            btn.setOnClickListener(v -> onTileClick(i));
+            buttons[i] = btn;
+            puzzleGrid.addView(btn);
+        });
+        updateButtons();
     }
 
-    private void setupSpinners() {
-        List<String> items = new ArrayList<>();
-        items.add(getString(R.string.select_item));
-        for (int itemResId : currentPuzzle.itemResIds) {
-            items.add(getString(itemResId));
-        }
-
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, items);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-
-        for (Spinner spinner : personSpinners) {
-            spinner.setAdapter(adapter);
-        }
-    }
-
-    private void showHint() {
+    private void onTileClick(int pos) {
         if (isLevelWon) {
             return;
         }
-        if (hintsShown < currentPuzzle.hints.length) {
-            hintTextView.setText(currentPuzzle.hints[hintsShown]);
-            hintsShown++;
-        } else {
-            Toast.makeText(this, "No more hints available.", Toast.LENGTH_SHORT).show();
+        if (board.move(pos)) {
+            updateButtons();
+            checkWin();
         }
     }
 
-    private void checkSolution() {
+    private void updateButtons() {
+        IntStream.range(0, 9).forEach(i -> {
+            if (board.getTile(i) == 0) {
+                buttons[i].setText("");
+                buttons[i].setBackgroundColor(android.graphics.Color.TRANSPARENT);
+                buttons[i].setEnabled(false);
+            } else {
+                buttons[i].setText(getString(R.string.number, board.getTile(i)));
+                buttons[i].setBackgroundResource(R.drawable.circular_button);
+                buttons[i].setEnabled(true);
+            }
+        });
+    }
+
+    private void shuffleBoard() {
         if (isLevelWon) {
             return;
         }
-        String selectItemStr = getString(R.string.select_item);
-        String[] selections = new String[personSpinners.length];
-        for (int i = 0; i < personSpinners.length; i++) {
-            selections[i] = personSpinners[i].getSelectedItem().toString();
-        }
+        board.shuffle();
+        updateButtons();
+    }
 
-        // Check if all items are selected
-        for (String selection : selections) {
-            if (selection.equals(selectItemStr)) {
-                Toast.makeText(this, "Please assign an item to every kid!", Toast.LENGTH_SHORT).show();
-                return;
-            }
-        }
-
-        // Check if items are unique
-        for (int i = 0; i < selections.length; i++) {
-            for (int j = i + 1; j < selections.length; j++) {
-                if (selections[i].equals(selections[j])) {
-                    Toast.makeText(this, "Each kid must have a different item!", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-            }
-        }
-
-        boolean isCorrect = true;
-        for (int i = 0; i < personSpinners.length; i++) {
-            if (!selections[i].equals(getString(currentPuzzle.solutionResIds[i]))) {
-                isCorrect = false;
-                break;
-            }
-        }
-
-        if (isCorrect) {
+    private void checkWin() {
+        if (board.isWon()) {
             isLevelWon = true;
             playWinSound();
             vibrateSuccess();
-            Toast.makeText(this, R.string.level_complete, Toast.LENGTH_LONG).show();
+            Toast.makeText(this, R.string.you_won, Toast.LENGTH_LONG).show();
             saveStats();
-            clearSavedState(); // Bug 7: clear saved state after completion
+            clearSavedState();
+            // Add 1-second delay before returning
             handler.postDelayed(this::finish, 1000);
-        } else {
-            playFailSound();
-            vibrateError();
-            Toast.makeText(this, R.string.try_again, Toast.LENGTH_SHORT).show();
         }
     }
 
     private void saveStats() {
         saveLevelStats(4, startTime);
+        Toast.makeText(this, getString(R.string.level_unlock_toast, 4, 5), Toast.LENGTH_SHORT).show();
     }
 
-    // Bug 7: Mid-game save / restore
+    // --- Mid-game save / restore ---
 
     private void saveGameState() {
         SharedPreferences prefs = getSharedPreferences("TCPuzzleStats", MODE_PRIVATE);
-        SharedPreferences.Editor editor = prefs.edit();
-        editor.putBoolean("level_4_in_progress", true);
-        editor.putLong("level_4_saved_start_time", startTime);
-
-        // Save puzzle index and spinner selections
-        int puzzleIndex = getPuzzleIndex(currentPuzzle);
-        editor.putInt("level_4_saved_puzzle_index", puzzleIndex);
-
-        for (int i = 0; i < personSpinners.length; i++) {
-            editor.putInt("level_4_saved_spinner_" + i, personSpinners[i].getSelectedItemPosition());
+        StringBuilder sb = new StringBuilder();
+        int[] tiles = board.getTiles();
+        for (int i = 0; i < tiles.length; i++) {
+            if (i > 0) {
+                sb.append(",");
+            }
+            sb.append(tiles[i]);
         }
-
-        editor.apply();
+        prefs.edit()
+                .putBoolean("level_4_in_progress", true)
+                .putString("level_4_saved_board", sb.toString())
+                .putInt("level_4_saved_empty", board.getEmptyPos())
+                .putLong("level_4_saved_start_time", startTime)
+                .apply();
     }
 
     private void restoreState() {
         SharedPreferences prefs = getSharedPreferences("TCPuzzleStats", MODE_PRIVATE);
-        if (!prefs.getBoolean("level_4_in_progress", false)) {
+        startTime = prefs.getLong("level_4_saved_start_time", System.currentTimeMillis());
+        String boardStr = prefs.getString("level_4_saved_board", null);
+        if (boardStr == null) {
+            board.reset();
+            board.shuffle();
             return;
         }
-
-        // Restore startTime
-        startTime = prefs.getLong("level_4_saved_start_time", System.currentTimeMillis());
-
-        // Restore puzzle
-        int puzzleIndex = prefs.getInt("level_4_saved_puzzle_index", 0);
-        currentPuzzle = LogicPuzzle.getPuzzle(puzzleIndex);
-        loadPuzzle();
-        setupSpinners();
-
-        // Restore spinner selections
-        for (int i = 0; i < personSpinners.length; i++) {
-            int savedPosition = prefs.getInt("level_4_saved_spinner_" + i, 0);
-            personSpinners[i].setSelection(savedPosition);
+        String[] parts = boardStr.split(",", -1);
+        int[] tiles = new int[9];
+        for (int i = 0; i < tiles.length; i++) {
+            tiles[i] = Integer.parseInt(parts[i].trim());
         }
+        board.setState(tiles, prefs.getInt("level_4_saved_empty", 8));
     }
 
     private void clearSavedState() {
         SharedPreferences prefs = getSharedPreferences("TCPuzzleStats", MODE_PRIVATE);
         SharedPreferences.Editor editor = prefs.edit();
         editor.remove("level_4_in_progress");
+        editor.remove("level_4_saved_board");
+        editor.remove("level_4_saved_empty");
         editor.remove("level_4_saved_start_time");
-        editor.remove("level_4_saved_puzzle_index");
-        for (int i = 0; i < 4; i++) {
-            editor.remove("level_4_saved_spinner_" + i);
-        }
         editor.apply();
     }
 
-    private int getPuzzleIndex(LogicPuzzle.Puzzle puzzle) {
-        for (int i = 0; i < 2; i++) {
-            if (LogicPuzzle.getPuzzle(i) == puzzle) {
-                return i;
-            }
-        }
-        return 0;
-    }
-
     private void restartLevel() {
-        // Reset puzzle and spinners
         handler.removeCallbacksAndMessages(null);
         isLevelWon = false;
-        currentPuzzle = LogicPuzzle.randomPuzzle();
-        loadPuzzle();
-        setupSpinners();
+        board.reset();
+        board.shuffle();
+        updateButtons();
         startTime = System.currentTimeMillis();
         clearSavedState();
     }

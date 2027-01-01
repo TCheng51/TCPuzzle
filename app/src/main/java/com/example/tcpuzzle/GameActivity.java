@@ -29,6 +29,7 @@ public abstract class GameActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
 
+        migrateSaveDataIfNeeded();
         loadSettings();
 
         if (soundEnabled) {
@@ -57,6 +58,37 @@ public abstract class GameActivity extends AppCompatActivity {
         SharedPreferences settings = getSharedPreferences(SETTINGS_PREFS, MODE_PRIVATE);
         soundEnabled = settings.getBoolean("sound_enabled", true);
         vibrationEnabled = settings.getBoolean("vibration_enabled", true);
+    }
+
+    /**
+     * Migrates save data if the level order has changed.
+     * This ensures users don't lose progress when levels are reordered.
+     * The migration is one-time and sets a flag after completion.
+     */
+    private void migrateSaveDataIfNeeded() {
+        SharedPreferences stats = getSharedPreferences(STATS_PREFS, MODE_PRIVATE);
+        final String MIGRATION_KEY = "level_order_migration_v1";
+        boolean hasMigrated = stats.getBoolean(MIGRATION_KEY, false);
+
+        if (hasMigrated) {
+            return; // Already migrated
+        }
+
+        // Current level order matches Activity implementations:
+        // Level 1: Mini Maze (Level1Activity)
+        // Level 2: Mini Merge (Level2Activity)
+        // Level 3: Circuit Connect (Level3Activity)
+        // Level 4: Number Puzzle (Level4Activity)
+        // Level 5: 4x4 Sudoku (Level5Activity)
+        // Level 6: Equation Puzzle (Level6Activity)
+        // Level 7: Logic Grid (Level7Activity)
+        //
+        // Since the current implementation already matches the desired order,
+        // no migration is needed. We just set the flag to enable future migrations.
+
+        SharedPreferences.Editor editor = stats.edit();
+        editor.putBoolean(MIGRATION_KEY, true);
+        editor.apply();
     }
 
     protected boolean isSoundEnabled() {

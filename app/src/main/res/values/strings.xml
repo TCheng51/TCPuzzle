@@ -5,10 +5,13 @@
     <string name="settings">Settings</string>
     <string name="statistics">Statistics</string>
     <string name="level_selection">Level Selection</string>
-    <string name="level_1">Level 1</string>
-    <string name="level_2">Level 2</string>
-    <string name="level_3">Level 3</string>
-    <string name="level_4">Level 4</string>
+    <string name="level_1">Level 1: Mini Maze</string>
+    <string name="level_2">Level 2: Mini Merge</string>
+    <string name="level_3">Level 3: Circuit Connect</string>
+    <string name="level_4">Level 4: Number Puzzle</string>
+    <string name="level_5">Level 5: 4x4 Sudoku</string>
+    <string name="level_6">Level 6: Equation Puzzle</string>
+    <string name="level_7">Level 7: Logic Grid</string>
     <string name="recipe_progress">Recipe %1$d/%2$d: Make %3$s</string>
     <string name="ingredients_needed">Ingredients needed: %1$s</string>
     <string name="level_complete">Level Complete!</string>
@@ -22,7 +25,6 @@
     <string name="down">Down</string>
     <string name="left">Left</string>
     <string name="right">Right</string>
-    <string name="level4_full_name">Level 4: Logic Grid</string>
     <string name="logic_grid_story">Four kids (Amy, Ben, Cody, Dana) each received a different toy (Bike, Doll, Robot, Console). Use the clues to find out who has which toy.</string>
     <string name="clue_1">1. Ben has the Doll.</string>
     <string name="clue_2">2. The kid with the Console is Dana.</string>
@@ -41,18 +43,18 @@
     <string name="clues_label">Clues:</string>
     <string name="reset_statistics">Reset Statistics</string>
     <string name="no_time">---</string>
-    <string name="level2_instructions">Arrange the numbers in order (1–8) by clicking on tiles adjacent to the empty space.</string>
+    <string name="level4_instructions">Arrange the numbers in order (1–8) by clicking on tiles adjacent to the empty space.</string>
+    <string name="level1_instructions">Move from the bottom-left to the top-right using the controllers below.</string>
+    <string name="level2_instructions">Combine ingredients to make recipes. Add up to 4 items to the teapot, then brew!</string>
     <string name="leaf_icon_desc">Leaf Icon</string>
     <string name="teapot">Teapot</string>
     <string name="brew">Brew</string>
     <string name="ingredients_add_teapot">Ingredients (Add to teapot)</string>
     <string name="back">Back</string>
-    <string name="level1_title">Level 1: Mini Merge</string>
     <string name="loading_recipe">Loading recipe…</string>
     <string name="loading">Loading…</string>
     <string name="clear">Clear</string>
     <string name="beaker_default">0/4 items</string>
-    <string name="level2_title">Level 2: Number Puzzle</string>
     <string name="shuffle">Shuffle</string>
     <string name="timer_default">Time: 0s</string>
     <plurals name="seconds">
@@ -62,10 +64,21 @@
     <string name="game_name">Game Name</string>
     <string name="status">Status</string>
     <string name="fastest_time">Fastest Time</string>
-    <string name="level1_full_name">Level 1: Merge</string>
-    <string name="level2_full_name">Level 2: 3x3 Puzzle</string>
-    <string name="level3_full_name">Level 3: Mini Maze</string>
-    <string name="maze_instructions">Move from the bottom-left to the top-right using the controllers below.</string>
+    <string name="level1_full_name">Level 1: Mini Maze</string>
+    <string name="level2_full_name">Level 2: Mini Merge</string>
+    <string name="level3_full_name">Level 3: Circuit Connect</string>
+    <string name="level4_full_name">Level 4: Number Puzzle</string>
+    <string name="level5_full_name">Level 5: 4x4 Sudoku</string>
+    <string name="level6_full_name">Level 6: Equation Puzzle</string>
+    <string name="level7_full_name">Level 7: Logic Grid</string>
+    <string name="level1_subtitle">Spatial Navigation</string>
+    <string name="level2_subtitle">Ingredient Merging</string>
+    <string name="level3_subtitle">Circuit Wiring</string>
+    <string name="level4_subtitle">Sliding Tiles</string>
+    <string name="level5_subtitle">Logic Puzzle</string>
+    <string name="level6_subtitle">Math Equations</string>
+    <string name="level7_subtitle">Deductive Reasoning</string>
+    <string name="level7_instructions">Use the clues to match each person with their unique item.</string>
     <string name="select_item">Select Item</string>
     <string name="salad">Salad</string>
     <string name="pizza">Pizza</string>
@@ -109,10 +122,7 @@
     <string name="reset">Reset</string>
     <string name="slot_empty">\?</string>
 
-    <!-- Level 5: Circuit Connect -->
-    <string name="level_5">Level 5</string>
-    <string name="level5_title">Level 5: Circuit Connect</string>
-    <string name="level5_full_name">Level 5: Circuit</string>
+    <!-- Level 3: Circuit Connect -->
     <string name="circuit_instructions">Tap tiles to rotate wires and power all bulbs from the green power source.</string>
     <string name="bulbs_default">Bulbs: 0/2</string>
     <string name="bulbs_format">Bulbs: %1$d/%2$d</string>
@@ -121,9 +131,6 @@
     <string name="circuit_tile_desc" tools:ignore="PluralsCandidate">Wire tile at row %1$d column %2$d</string>
 
     <!-- Level 6: Equation Puzzle -->
-    <string name="level_6">Level 6</string>
-    <string name="level6_title">Level 6: Equation Puzzle</string>
-    <string name="level6_full_name">Level 6: Equation</string>
     <string name="equation_instructions">Use each number once and pick operators to reach the target value.</string>
     <string name="equation_order_hint">Evaluated strictly left-to-right (integer steps only)</string>
     <string name="equation_target_default">Target: 24</string>
@@ -146,10 +153,7 @@
     <string name="op_mul" translatable="false">×</string>
     <string name="op_div" translatable="false">÷</string>
 
-    <!-- Level 7: 4x4 Sudoku -->
-    <string name="level_7">Level 7</string>
-    <string name="level7_title">Level 7: 4×4 Sudoku</string>
-    <string name="level7_full_name">Level 7: Sudoku</string>
+    <!-- Level 5: 4x4 Sudoku -->
     <string name="sudoku_instructions">Fill each row, column, and 2×2 box with digits 1–4 without duplicates.</string>
     <string name="sudoku_filled_default">Filled: 7/16</string>
     <string name="sudoku_filled_format">Filled: %1$d/%2$d</string>

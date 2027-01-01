@@ -29,33 +29,12 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <Button
-        android:id="@+id/pauseButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/pause"
-        android:textSize="15sp"
-        android:textStyle="bold"
-        android:layout_marginEnd="20dp"
-        android:layout_marginTop="20dp"
-        android:paddingStart="16dp"
-        android:paddingEnd="20dp"
-        android:paddingTop="10dp"
-        android:paddingBottom="10dp"
-        android:drawableStart="@drawable/ic_pause"
-        android:drawablePadding="8dp"
-        android:background="@drawable/nature_button_accent_bg"
-        android:textColor="@color/white"
-        app:backgroundTint="@null"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-
     <TextView
         android:id="@+id/level3Title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/level3_full_name"
-        android:textSize="30sp"
+        android:text="@string/level3_title"
+        android:textSize="28sp"
         android:textStyle="bold"
         android:textColor="@color/nature_green_dark"
         android:layout_marginTop="12dp"
@@ -78,138 +57,92 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:gravity="center_horizontal"
-            android:paddingBottom="20dp">
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="24dp">
 
             <TextView
-                android:id="@+id/mazeInstructions"
+                android:id="@+id/circuitInstructions"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/maze_instructions"
+                android:text="@string/circuit_instructions"
                 android:textSize="15sp"
                 android:textColor="@color/nature_text_dark"
                 android:gravity="center"
-                android:padding="10dp"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
+                android:padding="12dp"
                 android:background="@drawable/wood_panel_bg" />
 
-            <GridLayout
-                android:id="@+id/mazeGrid"
-                android:layout_width="320dp"
-                android:layout_height="320dp"
-                android:columnCount="8"
-                android:rowCount="8"
-                android:layout_marginTop="16dp"
-                android:background="@drawable/bordered_panel"
-                android:padding="8dp">
-                <!-- 8x8 maze cells -->
-            </GridLayout>
-
-            <!-- D-Pad Directional Controller -->
+            <!-- Stats row: Timer, Moves, Bulbs -->
             <LinearLayout
-                android:id="@+id/controllerLayout"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginTop="16dp">
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginTop="12dp">
 
-                <Button
-                    android:id="@+id/upButton"
-                    android:layout_width="96dp"
-                    android:layout_height="56dp"
-                    android:text="@string/up"
-                    android:textSize="15sp"
-                    android:textStyle="bold"
-                    android:drawableStart="@drawable/ic_arrow_up"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="12dp"
-                    android:background="@drawable/nature_button_dpad_bg"
-                    android:textColor="@color/white"
-                    app:backgroundTint="@null"
-                    android:layout_gravity="center_horizontal" />
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
+                <TextView
+                    android:id="@+id/timerText"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginTop="6dp">
-
-                    <Button
-                        android:id="@+id/leftButton"
-                        android:layout_width="104dp"
-                        android:layout_height="56dp"
-                        android:text="@string/left"
-                        android:textSize="15sp"
-                        android:textStyle="bold"
-                        android:drawableStart="@drawable/ic_arrow_left"
-                        android:paddingStart="12dp"
-                        android:paddingEnd="8dp"
-                        android:background="@drawable/nature_button_dpad_bg"
-                        android:textColor="@color/white"
-                        app:backgroundTint="@null" />
-
-                    <View
-                        android:layout_width="16dp"
-                        android:layout_height="0dp" />
-
-                    <Button
-                        android:id="@+id/rightButton"
-                        android:layout_width="104dp"
-                        android:layout_height="56dp"
-                        android:text="@string/right"
-                        android:textSize="15sp"
-                        android:textStyle="bold"
-                        android:drawableEnd="@drawable/ic_arrow_right"
-                        android:paddingStart="8dp"
-                        android:paddingEnd="12dp"
-                        android:background="@drawable/nature_button_dpad_bg"
-                        android:textColor="@color/white"
-                        app:backgroundTint="@null" />
-                </LinearLayout>
-
-                <Button
-                    android:id="@+id/downButton"
-                    android:layout_width="96dp"
-                    android:layout_height="56dp"
-                    android:text="@string/down"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/timer_default"
                     android:textSize="15sp"
                     android:textStyle="bold"
-                    android:drawableStart="@drawable/ic_arrow_down"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="12dp"
-                    android:background="@drawable/nature_button_dpad_bg"
-                    android:textColor="@color/white"
-                    app:backgroundTint="@null"
-                    android:layout_marginTop="6dp"
-                    android:layout_gravity="center_horizontal" />
+                    android:textColor="@color/nature_green_dark" />
+
+                <TextView
+                    android:id="@+id/movesText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/moves_default"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/nature_brown_primary" />
+
+                <TextView
+                    android:id="@+id/bulbsText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/bulbs_default"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/nature_gold_primary" />
             </LinearLayout>
 
-            <TextView
-                android:id="@+id/timerText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/timer_default"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="@color/nature_green_dark"
-                android:layout_marginTop="12dp" />
+            <GridLayout
+                android:id="@+id/circuitGrid"
+                android:layout_width="320dp"
+                android:layout_height="320dp"
+                android:columnCount="4"
+                android:rowCount="4"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bordered_panel"
+                android:padding="8dp" />
 
-            <!-- Restart Button (Feature A) -->
             <Button
                 android:id="@+id/restartButton"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:minHeight="48dp"
                 android:text="@string/restart"
-                android:textSize="14sp"
+                android:textSize="16sp"
                 android:textStyle="bold"
-                android:paddingTop="10dp"
-                android:paddingBottom="10dp"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp"
-                android:background="@drawable/nature_button_secondary_bg"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
+                android:layout_marginTop="20dp"
+                android:drawableStart="@drawable/ic_shuffle"
+                android:drawablePadding="10dp"
+                android:gravity="center"
+                android:background="@drawable/nature_button_accent_bg"
                 android:textColor="@color/white"
-                app:backgroundTint="@null"
-                android:layout_marginTop="12dp" />
+                app:backgroundTint="@null" />
 
         </LinearLayout>
     </ScrollView>

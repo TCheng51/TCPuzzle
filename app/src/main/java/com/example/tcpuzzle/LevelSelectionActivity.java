@@ -18,6 +18,7 @@ public class LevelSelectionActivity extends AppCompatActivity {
 
     private final Button[] levelButtons = new Button[TOTAL_LEVELS];
     private final TextView[] levelStatusTexts = new TextView[TOTAL_LEVELS];
+    private final TextView[] levelSubtitles = new TextView[TOTAL_LEVELS];
     private TextView progressTextView;
 
     @Override
@@ -46,6 +47,14 @@ public class LevelSelectionActivity extends AppCompatActivity {
         levelStatusTexts[4] = findViewById(R.id.level5StatusText);
         levelStatusTexts[5] = findViewById(R.id.level6StatusText);
         levelStatusTexts[6] = findViewById(R.id.level7StatusText);
+
+        levelSubtitles[0] = findViewById(R.id.level1Subtitle);
+        levelSubtitles[1] = findViewById(R.id.level2Subtitle);
+        levelSubtitles[2] = findViewById(R.id.level3Subtitle);
+        levelSubtitles[3] = findViewById(R.id.level4Subtitle);
+        levelSubtitles[4] = findViewById(R.id.level5Subtitle);
+        levelSubtitles[5] = findViewById(R.id.level6Subtitle);
+        levelSubtitles[6] = findViewById(R.id.level7Subtitle);
 
         progressTextView = findViewById(R.id.progressTextView);
         Button backButton = findViewById(R.id.backButton);
@@ -88,7 +97,7 @@ public class LevelSelectionActivity extends AppCompatActivity {
         int completedCount = 0;
         for (int i = 0; i < TOTAL_LEVELS; i++) {
             int level = i + 1;
-            updateLevelButton(levelButtons[i], levelStatusTexts[i], level, true, stats);
+            updateLevelButton(levelButtons[i], levelStatusTexts[i], levelSubtitles[i], level, true, stats);
             if (stats.getBoolean("level_" + level + "_completed", false)) {
                 completedCount++;
             }
@@ -96,7 +105,7 @@ public class LevelSelectionActivity extends AppCompatActivity {
         progressTextView.setText(getString(R.string.progress_format, completedCount));
     }
 
-    private void updateLevelButton(Button button, TextView statusText, int level, boolean unlocked, SharedPreferences stats) {
+    private void updateLevelButton(Button button, TextView statusText, TextView subtitle, int level, boolean unlocked, SharedPreferences stats) {
         button.setCompoundDrawablePadding(12);
         if (unlocked) {
             button.setEnabled(true);
@@ -111,8 +120,11 @@ public class LevelSelectionActivity extends AppCompatActivity {
         if (!unlocked) {
             statusText.setText(R.string.level_locked);
             statusText.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
+            subtitle.setText("");
             return;
         }
+
+        subtitle.setText(getLevelSubtitleRes(level));
 
         long fastestTime = stats.getLong("level_" + level + "_fastest_time", -1);
         boolean completed = stats.getBoolean("level_" + level + "_completed", false);
@@ -136,6 +148,19 @@ public class LevelSelectionActivity extends AppCompatActivity {
             case 6: return R.string.level_6;
             case 7: return R.string.level_7;
             default: return R.string.level_1;
+        }
+    }
+
+    private int getLevelSubtitleRes(int level) {
+        switch (level) {
+            case 1: return R.string.level1_subtitle;
+            case 2: return R.string.level2_subtitle;
+            case 3: return R.string.level3_subtitle;
+            case 4: return R.string.level4_subtitle;
+            case 5: return R.string.level5_subtitle;
+            case 6: return R.string.level6_subtitle;
+            case 7: return R.string.level7_subtitle;
+            default: return R.string.level1_subtitle;
         }
     }
 }

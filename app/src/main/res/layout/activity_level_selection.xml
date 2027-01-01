@@ -91,10 +91,19 @@
                 app:backgroundTint="@null" />
 
             <TextView
+                android:id="@+id/level1Subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/level1_subtitle"
+                android:textSize="13sp"
+                android:textColor="@color/nature_green_primary" />
+
+            <TextView
                 android:id="@+id/level1StatusText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="2dp"
                 android:text="@string/not_completed"
                 android:textSize="14sp"
                 android:textStyle="bold"
@@ -118,10 +127,19 @@
                 app:backgroundTint="@null" />
 
             <TextView
+                android:id="@+id/level2Subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/level2_subtitle"
+                android:textSize="13sp"
+                android:textColor="@color/nature_green_primary" />
+
+            <TextView
                 android:id="@+id/level2StatusText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="2dp"
                 android:text="@string/not_completed"
                 android:textSize="14sp"
                 android:textStyle="bold"
@@ -145,10 +163,19 @@
                 app:backgroundTint="@null" />
 
             <TextView
+                android:id="@+id/level3Subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/level3_subtitle"
+                android:textSize="13sp"
+                android:textColor="@color/nature_green_primary" />
+
+            <TextView
                 android:id="@+id/level3StatusText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="2dp"
                 android:text="@string/not_completed"
                 android:textSize="14sp"
                 android:textStyle="bold"
@@ -172,10 +199,19 @@
                 app:backgroundTint="@null" />
 
             <TextView
+                android:id="@+id/level4Subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/level4_subtitle"
+                android:textSize="13sp"
+                android:textColor="@color/nature_green_primary" />
+
+            <TextView
                 android:id="@+id/level4StatusText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="2dp"
                 android:text="@string/not_completed"
                 android:textSize="14sp"
                 android:textStyle="bold"
@@ -199,10 +235,19 @@
                 app:backgroundTint="@null" />
 
             <TextView
+                android:id="@+id/level5Subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/level5_subtitle"
+                android:textSize="13sp"
+                android:textColor="@color/nature_green_primary" />
+
+            <TextView
                 android:id="@+id/level5StatusText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="2dp"
                 android:text="@string/not_completed"
                 android:textSize="14sp"
                 android:textStyle="bold"
@@ -226,10 +271,19 @@
                 app:backgroundTint="@null" />
 
             <TextView
+                android:id="@+id/level6Subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/level6_subtitle"
+                android:textSize="13sp"
+                android:textColor="@color/nature_green_primary" />
+
+            <TextView
                 android:id="@+id/level6StatusText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="2dp"
                 android:text="@string/not_completed"
                 android:textSize="14sp"
                 android:textStyle="bold"
@@ -253,10 +307,19 @@
                 app:backgroundTint="@null" />
 
             <TextView
+                android:id="@+id/level7Subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/level7_subtitle"
+                android:textSize="13sp"
+                android:textColor="@color/nature_green_primary" />
+
+            <TextView
                 android:id="@+id/level7StatusText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="2dp"
                 android:text="@string/not_completed"
                 android:textSize="14sp"
                 android:textStyle="bold"

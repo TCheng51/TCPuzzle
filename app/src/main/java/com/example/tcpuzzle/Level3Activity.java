@@ -9,32 +9,26 @@ import android.widget.GridLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import java.util.stream.IntStream;
-
-import android.view.View;
-
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class Level3Activity extends GameActivity {
 
-    private GridLayout mazeGrid;
+    private static final String STATS_PREFS = "TCPuzzleStats";
+    private static final int LEVEL_NUMBER = 3;
+
+    private final CircuitConnectState state = new CircuitConnectState();
+    private final CircuitTileView[] tileViews = new CircuitTileView[CircuitConnectState.CELL_COUNT];
+
+    private GridLayout circuitGrid;
     private TextView timerText;
-    private final View[] cells = new View[64];
-    private boolean[] walls;
-    private int playerPos;
-    private static final int GRID_SIZE = MazeGenerator.GRID_SIZE;
-    private static final int START_POS = MazeGenerator.START_POS;
-    private static final int END_POS = MazeGenerator.END_POS;
+    private TextView movesText;
+    private TextView bulbsText;
 
     private long startTime;
-    private long pausedAt = 0L;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private Runnable timerRunnable;
-    private boolean paused;
-    private boolean isLevelWon = false;
-    private Button pauseButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,132 +40,94 @@ public class Level3Activity extends GameActivity {
             return insets;
         });
 
-        mazeGrid = findViewById(R.id.mazeGrid);
+        circuitGrid = findViewById(R.id.circuitGrid);
         timerText = findViewById(R.id.timerText);
-        Button upButton = findViewById(R.id.upButton);
-        Button downButton = findViewById(R.id.downButton);
-        Button leftButton = findViewById(R.id.leftButton);
-        Button rightButton = findViewById(R.id.rightButton);
-        pauseButton = findViewById(R.id.pauseButton);
-        Button backButton = findViewById(R.id.backButton);
+        movesText = findViewById(R.id.movesText);
+        bulbsText = findViewById(R.id.bulbsText);
         Button restartButton = findViewById(R.id.restartButton);
+        Button backButton = findViewById(R.id.backButton);
 
-        if (getSharedPreferences("TCPuzzleStats", MODE_PRIVATE).getBoolean("level_3_in_progress", false)) {
+        state.setOnLevelComplete(this::onLevelComplete);
+
+        if (getSharedPreferences(STATS_PREFS, MODE_PRIVATE).getBoolean("level_3_in_progress", false)) {
             restoreState();
         } else {
-            initializeMaze();
+            state.reset();
             startTime = System.currentTimeMillis();
         }
 
-        upButton.setOnClickListener(v -> movePlayer(-GRID_SIZE));
-        downButton.setOnClickListener(v -> movePlayer(GRID_SIZE));
-        leftButton.setOnClickListener(v -> movePlayer(-1));
-        rightButton.setOnClickListener(v -> movePlayer(1));
-        pauseButton.setOnClickListener(v -> togglePause());
+        createGrid();
+        updateUI();
+
         restartButton.setOnClickListener(v -> restartLevel());
         backButton.setOnClickListener(v ->
                 ActivityTransitions.finishWithTransition(Level3Activity.this, android.R.anim.fade_in, android.R.anim.fade_out));
-
-        startTimer();
     }
 
-    private void initializeMaze() {
-        walls = MazeGenerator.generateMaze();
-        playerPos = START_POS;
-        renderMaze();
-    }
+    private void createGrid() {
+        circuitGrid.removeAllViews();
+        int size = CircuitConnectState.GRID_SIZE;
+        int margin = Math.round(3f * getResources().getDisplayMetrics().density);
 
-    private void renderMaze() {
-        mazeGrid.removeAllViews();
-
-        IntStream.range(0, 64).forEach(i -> {
-            View cell = new View(this);
+        for (int i = 0; i < CircuitConnectState.CELL_COUNT; i++) {
+            final int index = i;
+            CircuitTileView tile = new CircuitTileView(this);
             GridLayout.LayoutParams params = new GridLayout.LayoutParams(
-                    GridLayout.spec(i / GRID_SIZE, 1f),
-                    GridLayout.spec(i % GRID_SIZE, 1f)
+                    GridLayout.spec(i / size, 1f),
+                    GridLayout.spec(i % size, 1f)
             );
             params.width = 0;
             params.height = 0;
-            cell.setLayoutParams(params);
-
-            if (walls[i]) {
-                cell.setBackgroundResource(R.color.nature_green_dark);
-            } else {
-                cell.setBackgroundResource(R.color.nature_bg_light);
-            }
-
-            if (i == START_POS) {
-                cell.setBackgroundResource(R.color.nature_blue_primary); // Start (Water)
-            } else if (i == END_POS) {
-                cell.setBackgroundResource(R.color.nature_yellow_primary);   // End (Sun/Flower)
-            }
-
-            cells[i] = cell;
-            mazeGrid.addView(cell);
-        });
-
-        updatePlayerDisplay();
-    }
-
-    private void movePlayer(int delta) {
-        if (paused || isLevelWon) {
-            return;
-        }
-        int newPos = playerPos + delta;
-
-        // Check bounds
-        if (newPos < 0 || newPos >= 64) {
-            return;
-        }
-
-        // Check row wrapping for left/right
-        if (delta == 1 && playerPos % GRID_SIZE == 7) {
-            return;
-        }
-        if (delta == -1 && playerPos % GRID_SIZE == 0) {
-            return;
-        }
-
-        // Check walls
-        if (walls[newPos]) {
-            return;
-        }
-
-        // Update position
-        int oldPos = playerPos;
-        playerPos = newPos;
-
-        updateCellColor(oldPos);
-        updatePlayerDisplay();
-        checkWin();
-    }
-
-    private void updateCellColor(int pos) {
-        if (pos == START_POS) {
-            cells[pos].setBackgroundResource(R.color.nature_blue_primary);
-        } else if (pos == END_POS) {
-            cells[pos].setBackgroundResource(R.color.nature_yellow_primary);
-        } else {
-            cells[pos].setBackgroundResource(R.color.nature_bg_light);
+            params.setMargins(margin, margin, margin, margin);
+            tile.setLayoutParams(params);
+            tile.setContentDescription(getTileDescription(i));
+            tile.setOnClickListener(v -> onTileClick(index));
+            tileViews[i] = tile;
+            circuitGrid.addView(tile);
         }
     }
 
-    private void updatePlayerDisplay() {
-        cells[playerPos].setBackgroundResource(R.drawable.ic_leaf);
+    private String getTileDescription(int index) {
+        if (state.isSource(index)) {
+            return getString(R.string.circuit_source_desc);
+        }
+        if (state.isSink(index)) {
+            return getString(R.string.circuit_sink_desc);
+        }
+        return getString(R.string.circuit_tile_desc, (index / CircuitConnectState.GRID_SIZE) + 1,
+                (index % CircuitConnectState.GRID_SIZE) + 1);
     }
 
-    private void checkWin() {
-        if (playerPos == END_POS) {
-            isLevelWon = true;
-            stopTimer();
-            playWinSound();
-            vibrateSuccess();
-            Toast.makeText(this, R.string.level_complete, Toast.LENGTH_LONG).show();
-            saveStats();
-            clearSavedState();
-            // Add 1-second delay before returning
-            handler.postDelayed(this::finish, 1000);
+    private void onTileClick(int index) {
+        if (state.rotateTile(index)) {
+            playMergeSound();
+            updateUI();
         }
+    }
+
+    private void updateUI() {
+        for (int i = 0; i < CircuitConnectState.CELL_COUNT; i++) {
+            tileViews[i].setTileState(
+                    state.getMask(i),
+                    state.isEnergized(i),
+                    state.isSource(i),
+                    state.isSink(i)
+            );
+        }
+        timerText.setText(getString(R.string.timer_text, state.getTimerSeconds()));
+        movesText.setText(getString(R.string.moves_format, state.getMoveCount()));
+        bulbsText.setText(getString(R.string.bulbs_format,
+                state.getPoweredSinkCount(), state.getTotalSinkCount()));
+    }
+
+    private void onLevelComplete() {
+        stopTimer();
+        playWinSound();
+        vibrateSuccess();
+        saveLevelStats(LEVEL_NUMBER, startTime);
+        clearSavedState();
+        Toast.makeText(this, R.string.level_complete, Toast.LENGTH_LONG).show();
+        handler.postDelayed(this::finish, 1000);
     }
 
     private void startTimer() {
@@ -179,8 +135,12 @@ public class Level3Activity extends GameActivity {
         timerRunnable = new Runnable() {
             @Override
             public void run() {
-                long elapsedSeconds = Math.max(0L, (System.currentTimeMillis() - startTime) / 1000);
-                timerText.setText(getString(R.string.timer_text, elapsedSeconds));
+                if (state.isCompleted()) {
+                    return;
+                }
+                int elapsed = (int) Math.max(0L, (System.currentTimeMillis() - startTime) / 1000);
+                state.setTimerSeconds(elapsed);
+                timerText.setText(getString(R.string.timer_text, state.getTimerSeconds()));
                 handler.postDelayed(this, 1000);
             }
         };
@@ -193,97 +153,78 @@ public class Level3Activity extends GameActivity {
         }
     }
 
-    private void togglePause() {
-        if (isLevelWon) {
-            return;
-        }
-        if (paused) {
-            paused = false;
-            if (pausedAt > 0L) {
-                startTime += System.currentTimeMillis() - pausedAt;
-                pausedAt = 0L;
-            }
-            startTimer();
-            // Bug 2 fix: resuming game - button should show "Pause"
-            pauseButton.setText(R.string.pause);
-            pauseButton.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_pause, 0, 0, 0);
-        } else {
-            paused = true;
-            pausedAt = System.currentTimeMillis();
-            stopTimer();
-            // Bug 2 fix: pausing game - button should show "Resume"
-            pauseButton.setText(R.string.resume);
-            pauseButton.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_play, 0, 0, 0);
-            Toast.makeText(this, R.string.paused, Toast.LENGTH_SHORT).show();
-        }
+    private void restartLevel() {
+        handler.removeCallbacksAndMessages(null);
+        state.reset();
+        startTime = System.currentTimeMillis();
+        clearSavedState();
+        updateUI();
+        startTimer();
     }
-
-    private void saveStats() {
-        saveLevelStats(3, startTime);
-        Toast.makeText(this, getString(R.string.level_unlock_toast, 3, 4), Toast.LENGTH_SHORT).show();
-    }
-
-    // --- Mid-game save / restore ---
 
     private void saveGameState() {
-        StringBuilder wallSb = new StringBuilder();
-        if (walls != null) {
-            for (boolean w : walls) {
-                wallSb.append(w ? '1' : '0');
+        StringBuilder sb = new StringBuilder();
+        int[] masks = state.getMasks();
+        for (int i = 0; i < masks.length; i++) {
+            if (i > 0) {
+                sb.append(",");
             }
+            sb.append(masks[i]);
         }
-        long elapsed = paused && pausedAt > 0L
-                ? pausedAt - startTime
-                : System.currentTimeMillis() - startTime;
-        getSharedPreferences("TCPuzzleStats", MODE_PRIVATE)
+        long elapsedMs = Math.max(0L, System.currentTimeMillis() - startTime);
+        getSharedPreferences(STATS_PREFS, MODE_PRIVATE)
                 .edit()
                 .putBoolean("level_3_in_progress", true)
-                .putInt("level_3_saved_player_pos", playerPos)
-                .putString("level_3_saved_walls", wallSb.toString())
-                .putLong("level_3_saved_elapsed_ms", Math.max(0L, elapsed))
+                .putString("level_3_saved_masks", sb.toString())
+                .putInt("level_3_saved_moves", state.getMoveCount())
+                .putLong("level_3_saved_elapsed_ms", elapsedMs)
                 .apply();
     }
 
     private void restoreState() {
-        SharedPreferences prefs = getSharedPreferences("TCPuzzleStats", MODE_PRIVATE);
-        String savedWalls = prefs.getString("level_3_saved_walls", null);
-        if (savedWalls != null && savedWalls.length() == MazeGenerator.GRID_CELLS) {
-            walls = new boolean[MazeGenerator.GRID_CELLS];
-            for (int i = 0; i < MazeGenerator.GRID_CELLS; i++) {
-                walls[i] = savedWalls.charAt(i) == '1';
-            }
-            playerPos = prefs.getInt("level_3_saved_player_pos", START_POS);
-            if (playerPos < 0 || playerPos >= MazeGenerator.GRID_CELLS || walls[playerPos]) {
-                playerPos = START_POS;
-                walls[playerPos] = false;
-            }
-            if (!MazeGenerator.isSolvable(walls, playerPos, END_POS)) {
-                walls = MazeGenerator.generateMaze();
-                playerPos = START_POS;
-            }
-        } else {
-            walls = MazeGenerator.generateMaze();
-            playerPos = START_POS;
-        }
+        SharedPreferences prefs = getSharedPreferences(STATS_PREFS, MODE_PRIVATE);
+        String savedMasks = prefs.getString("level_3_saved_masks", null);
         long savedElapsedMs = prefs.getLong("level_3_saved_elapsed_ms", 0L);
+        int savedMoves = prefs.getInt("level_3_saved_moves", 0);
         startTime = System.currentTimeMillis() - savedElapsedMs;
-        renderMaze();
+
+        if (savedMasks != null) {
+            String[] parts = savedMasks.split(",", -1);
+            if (parts.length == CircuitConnectState.CELL_COUNT) {
+                try {
+                    int[] masks = new int[CircuitConnectState.CELL_COUNT];
+                    for (int i = 0; i < masks.length; i++) {
+                        masks[i] = Integer.parseInt(parts[i].trim());
+                    }
+                    state.restoreState(masks, savedMoves, (int) (savedElapsedMs / 1000));
+                    if (state.isCompleted()) {
+                        state.reset();
+                        startTime = System.currentTimeMillis();
+                    }
+                    return;
+                } catch (NumberFormatException ignored) {
+                    // Fall through to reset
+                }
+            }
+        }
+        state.reset();
+        startTime = System.currentTimeMillis();
     }
 
     private void clearSavedState() {
-        SharedPreferences prefs = getSharedPreferences("TCPuzzleStats", MODE_PRIVATE);
-        SharedPreferences.Editor editor = prefs.edit();
-        editor.remove("level_3_in_progress");
-        editor.remove("level_3_saved_player_pos");
-        editor.remove("level_3_saved_walls");
-        editor.remove("level_3_saved_elapsed_ms");
-        editor.apply();
+        getSharedPreferences(STATS_PREFS, MODE_PRIVATE)
+                .edit()
+                .remove("level_3_in_progress")
+                .remove("level_3_saved_masks")
+                .remove("level_3_saved_moves")
+                .remove("level_3_saved_elapsed_ms")
+                .apply();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        if (!paused && !isLevelWon) {
+        if (!state.isCompleted()) {
             startTimer();
         }
     }
@@ -291,25 +232,10 @@ public class Level3Activity extends GameActivity {
     @Override
     protected void onPause() {
         super.onPause();
-        stopTimer(); // Bug 1: stop timer when app goes to background
-        if (!isLevelWon) {
+        stopTimer();
+        if (!state.isCompleted()) {
             saveGameState();
         }
-    }
-
-    private void restartLevel() {
-        // Reset player position and regenerate maze
-        handler.removeCallbacksAndMessages(null);
-        isLevelWon = false;
-        stopTimer();
-        initializeMaze();
-        startTime = System.currentTimeMillis();
-        paused = false;
-        pausedAt = 0L;
-        pauseButton.setText(R.string.pause);
-        pauseButton.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_pause, 0, 0, 0);
-        startTimer();
-        clearSavedState();
     }
 
     @Override

@@ -4,259 +4,214 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.View;
 import android.widget.Button;
 import android.widget.GridLayout;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
 import java.util.stream.IntStream;
 
 public class Level1Activity extends GameActivity {
 
-    private GridLayout ingredientsGrid;
-    private TextView statusText;
-    private TextView taskDescription;
-    private TextView beakerContents;
-    private TextView beakerCount;
-
-    private final List<String> availableIngredients = new ArrayList<>();
-    private final List<String> beakerContentsList = new ArrayList<>();
-
-    private RecipeBook recipeBook = new RecipeBook();
-    private Recipe currentRecipe;
-    private int completedRecipes = 0;
-    private static final int RECIPES_TO_COMPLETE = 5;
+    private GridLayout mazeGrid;
+    private TextView timerText;
+    private final View[] cells = new View[64];
+    private boolean[] walls;
+    private int playerPos;
+    private static final int GRID_SIZE = MazeGenerator.GRID_SIZE;
+    private static final int START_POS = MazeGenerator.START_POS;
+    private static final int END_POS = MazeGenerator.END_POS;
 
     private long startTime;
+    private long pausedAt = 0L;
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private boolean isTransitioning = false;
-    private boolean isLevelCompleted = false;
-
-    private static final int MAX_BEAKER_SIZE = MergeLogic.MAX_BEAKER_SIZE;
+    private Runnable timerRunnable;
+    private boolean paused;
+    private boolean isLevelWon = false;
+    private Button pauseButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_level1);
         androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.level1), (v, insets) -> {
-            androidx.core.graphics.Insets systemBars = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars());
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
 
-        ingredientsGrid = findViewById(R.id.ingredientsGrid);
-        statusText = findViewById(R.id.statusText);
-        taskDescription = findViewById(R.id.taskDescription);
-        beakerContents = findViewById(R.id.beakerContents);
-        beakerCount = findViewById(R.id.beakerCount);
-        Button mergeButton = findViewById(R.id.mergeButton);
-        Button clearButton = findViewById(R.id.clearButton);
-        Button restartButton = findViewById(R.id.restartButton);
+        mazeGrid = findViewById(R.id.mazeGrid);
+        timerText = findViewById(R.id.timerText);
+        Button upButton = findViewById(R.id.upButton);
+        Button downButton = findViewById(R.id.downButton);
+        Button leftButton = findViewById(R.id.leftButton);
+        Button rightButton = findViewById(R.id.rightButton);
+        pauseButton = findViewById(R.id.pauseButton);
         Button backButton = findViewById(R.id.backButton);
-
-        mergeButton.setOnClickListener(v -> handleMix());
-        clearButton.setOnClickListener(v -> handleClear());
-        restartButton.setOnClickListener(v -> restartLevel());
-        backButton.setOnClickListener(v ->
-                ActivityTransitions.finishWithTransition(Level1Activity.this, android.R.anim.fade_in, android.R.anim.fade_out));
+        Button restartButton = findViewById(R.id.restartButton);
 
         if (getSharedPreferences("TCPuzzleStats", MODE_PRIVATE).getBoolean("level_1_in_progress", false)) {
             restoreState();
         } else {
+            initializeMaze();
             startTime = System.currentTimeMillis();
-            loadNewRecipe();
         }
-        if (currentRecipe == null) {
-            startTime = System.currentTimeMillis();
-            loadNewRecipe();
-        } else {
-            populateAvailableIngredients();
-        }
-        markInProgress();
-        updateIngredientsGrid();
-        updateBeakerDisplay();
-        updateStatus();
+
+        upButton.setOnClickListener(v -> movePlayer(-GRID_SIZE));
+        downButton.setOnClickListener(v -> movePlayer(GRID_SIZE));
+        leftButton.setOnClickListener(v -> movePlayer(-1));
+        rightButton.setOnClickListener(v -> movePlayer(1));
+        pauseButton.setOnClickListener(v -> togglePause());
+        restartButton.setOnClickListener(v -> restartLevel());
+        backButton.setOnClickListener(v ->
+                ActivityTransitions.finishWithTransition(Level1Activity.this, android.R.anim.fade_in, android.R.anim.fade_out));
+
+        startTimer();
     }
 
-    private void loadNewRecipe() {
-        currentRecipe = recipeBook.getRandomRecipe();
-        populateAvailableIngredients();
-        beakerContentsList.clear();
+    private void initializeMaze() {
+        walls = MazeGenerator.generateMaze();
+        playerPos = START_POS;
+        renderMaze();
     }
 
-    private void populateAvailableIngredients() {
-        availableIngredients.clear();
-        for (String ingredient : currentRecipe.getIngredients()) {
-            if (!availableIngredients.contains(ingredient)) {
-                availableIngredients.add(ingredient);
+    private void renderMaze() {
+        mazeGrid.removeAllViews();
+
+        IntStream.range(0, 64).forEach(i -> {
+            View cell = new View(this);
+            GridLayout.LayoutParams params = new GridLayout.LayoutParams(
+                    GridLayout.spec(i / GRID_SIZE, 1f),
+                    GridLayout.spec(i % GRID_SIZE, 1f)
+            );
+            params.width = 0;
+            params.height = 0;
+            cell.setLayoutParams(params);
+
+            if (walls[i]) {
+                cell.setBackgroundResource(R.color.nature_green_dark);
+            } else {
+                cell.setBackgroundResource(R.color.nature_bg_light);
             }
-        }
 
-        String[] possibleExtras = {"Milk", "Coffee", "Tea", "Sugar", "Cocoa", "Water", "Ice", "Spice"};
-        while (availableIngredients.size() < 4) {
-            String randomExtra = possibleExtras[(int) (Math.random() * possibleExtras.length)];
-            if (!availableIngredients.contains(randomExtra)) {
-                availableIngredients.add(randomExtra);
+            if (i == START_POS) {
+                cell.setBackgroundResource(R.color.nature_blue_primary); // Start (Water)
+            } else if (i == END_POS) {
+                cell.setBackgroundResource(R.color.nature_yellow_primary);   // End (Sun/Flower)
             }
-        }
-        Collections.shuffle(availableIngredients);
-    }
 
-    private void updateIngredientsGrid() {
-        ingredientsGrid.removeAllViews();
-        ingredientsGrid.setRowCount(1);
-        ingredientsGrid.setColumnCount(availableIngredients.size());
-        IntStream.range(0, availableIngredients.size()).forEach(i -> {
-            String ingredient = availableIngredients.get(i);
-            Button btn = new Button(this);
-            btn.setText(ingredient);
-            btn.setTextSize(16);
-            btn.setTypeface(btn.getTypeface(), android.graphics.Typeface.BOLD);
-
-            GridLayout.LayoutParams params = new GridLayout.LayoutParams();
-            params.setMargins(12, 6, 12, 6);
-            btn.setLayoutParams(params);
-
-            btn.setBackgroundResource(R.drawable.nature_button_chip_bg);
-            btn.setTextColor(getResources().getColor(android.R.color.white, getTheme()));
-            btn.setPadding(40, 20, 40, 20);
-            btn.setOnClickListener(v -> handleIngredientClick(i));
-            ingredientsGrid.addView(btn);
+            cells[i] = cell;
+            mazeGrid.addView(cell);
         });
+
+        updatePlayerDisplay();
     }
 
-    private void handleIngredientClick(int index) {
-        if (isTransitioning || isLevelCompleted) {
+    private void movePlayer(int delta) {
+        if (paused || isLevelWon) {
             return;
         }
-        String ingredient = availableIngredients.get(index);
+        int newPos = playerPos + delta;
 
-        if (beakerContentsList.size() >= MAX_BEAKER_SIZE) {
-            Toast.makeText(this, "Beaker is full! Max 4 items.", Toast.LENGTH_SHORT).show();
+        // Check bounds
+        if (newPos < 0 || newPos >= 64) {
             return;
         }
 
-        beakerContentsList.add(ingredient);
-        updateBeakerDisplay();
+        // Check row wrapping for left/right
+        if (delta == 1 && playerPos % GRID_SIZE == 7) {
+            return;
+        }
+        if (delta == -1 && playerPos % GRID_SIZE == 0) {
+            return;
+        }
 
-        Toast.makeText(this, "Added " + ingredient + " to beaker", Toast.LENGTH_SHORT).show();
+        // Check walls
+        if (walls[newPos]) {
+            return;
+        }
+
+        // Update position
+        int oldPos = playerPos;
+        playerPos = newPos;
+
+        updateCellColor(oldPos);
+        updatePlayerDisplay();
+        checkWin();
     }
 
-    private void handleMix() {
-        if (isTransitioning || isLevelCompleted) {
-            return;
+    private void updateCellColor(int pos) {
+        if (pos == START_POS) {
+            cells[pos].setBackgroundResource(R.color.nature_blue_primary);
+        } else if (pos == END_POS) {
+            cells[pos].setBackgroundResource(R.color.nature_yellow_primary);
+        } else {
+            cells[pos].setBackgroundResource(R.color.nature_bg_light);
         }
-        if (beakerContentsList.isEmpty()) {
-            playFailSound();
-            vibrateError();
-            Toast.makeText(this, "Beaker is empty! Add ingredients first.", Toast.LENGTH_SHORT).show();
-            return;
-        }
+    }
 
-        if (beakerContentsList.size() < 2) {
-            Toast.makeText(this, "Need at least 2 ingredients to mix!", Toast.LENGTH_SHORT).show();
-            return;
-        }
+    private void updatePlayerDisplay() {
+        cells[playerPos].setBackgroundResource(R.drawable.ic_leaf);
+    }
 
-        String result = MergeLogic.attemptMerge(beakerContentsList, currentRecipe);
-        if (result == null) {
-            playFailSound();
-            vibrateError();
-            Toast.makeText(this, "These ingredients don't combine well!", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        if (result.equals(currentRecipe.getResult())) {
-            // The recipe was completed.
-            beakerContentsList.clear();
-            beakerContentsList.add(result);
-            updateBeakerDisplay();
+    private void checkWin() {
+        if (playerPos == END_POS) {
+            isLevelWon = true;
+            stopTimer();
             playWinSound();
             vibrateSuccess();
-
-            Toast.makeText(this, "Mixed into: " + result, Toast.LENGTH_SHORT).show();
-            checkRecipeCompletion(result);
-        } else {
-            // Intermediate step, e.g. Coffee Milk for the Latte.
-            beakerContentsList.clear();
-            beakerContentsList.add(result);
-            updateBeakerDisplay();
-            playMergeSound();
-            vibrateSuccess();
-            Toast.makeText(this, "Created " + result + "! Keep going.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.level_complete, Toast.LENGTH_LONG).show();
+            saveStats();
+            clearSavedState();
+            // Add 1-second delay before returning
+            handler.postDelayed(this::finish, 1000);
         }
     }
 
-    private void handleClear() {
-        if (isTransitioning || isLevelCompleted) {
+    private void startTimer() {
+        stopTimer();
+        timerRunnable = new Runnable() {
+            @Override
+            public void run() {
+                long elapsedSeconds = Math.max(0L, (System.currentTimeMillis() - startTime) / 1000);
+                timerText.setText(getString(R.string.timer_text, elapsedSeconds));
+                handler.postDelayed(this, 1000);
+            }
+        };
+        handler.post(timerRunnable);
+    }
+
+    private void stopTimer() {
+        if (timerRunnable != null) {
+            handler.removeCallbacks(timerRunnable);
+        }
+    }
+
+    private void togglePause() {
+        if (isLevelWon) {
             return;
         }
-        beakerContentsList.clear();
-        updateBeakerDisplay();
-        Toast.makeText(this, "Beaker cleared", Toast.LENGTH_SHORT).show();
-    }
-
-    private void updateBeakerDisplay() {
-        if (beakerContentsList.isEmpty()) {
-            beakerContents.setText(R.string.empty);
-            beakerCount.setText(getString(R.string.beaker_count, 0, MAX_BEAKER_SIZE));
+        if (paused) {
+            paused = false;
+            if (pausedAt > 0L) {
+                startTime += System.currentTimeMillis() - pausedAt;
+                pausedAt = 0L;
+            }
+            startTimer();
+            pauseButton.setText(R.string.pause);
+            pauseButton.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_pause, 0, 0, 0);
         } else {
-            StringBuilder contentsText = new StringBuilder();
-            IntStream.range(0, beakerContentsList.size()).forEach(i -> {
-                if (i > 0) {
-                    contentsText.append(" + ");
-                }
-                contentsText.append(beakerContentsList.get(i));
-            });
-            beakerContents.setText(contentsText.toString());
-            beakerCount.setText(getString(R.string.beaker_count, beakerContentsList.size(), MAX_BEAKER_SIZE));
-        }
-
-        LinearLayout beakerContainer = findViewById(R.id.beakerContainer);
-        if (beakerContentsList.size() >= MAX_BEAKER_SIZE) {
-            beakerContainer.setBackgroundResource(R.drawable.wood_panel_bg);
-            beakerContainer.setAlpha(0.7f); // Dim it a bit when full
-        } else {
-            beakerContainer.setBackgroundResource(R.drawable.wood_panel_bg);
-            beakerContainer.setAlpha(1.0f);
-        }
-    }
-
-    private void checkRecipeCompletion(String result) {
-        if (result.equals(currentRecipe.getResult())) {
-            isTransitioning = true;
-            completedRecipes++;
-            Toast.makeText(this, "Recipe " + completedRecipes + "/" + RECIPES_TO_COMPLETE + " Complete!", Toast.LENGTH_SHORT).show();
-
-            handler.postDelayed(() -> {
-                if (completedRecipes >= RECIPES_TO_COMPLETE) {
-                    isLevelCompleted = true;
-                    statusText.setText(R.string.level_complete);
-                    Toast.makeText(this, getString(R.string.level_complete) + " You made " + RECIPES_TO_COMPLETE + " recipes!", Toast.LENGTH_LONG).show();
-                    saveStats();
-                    clearSavedState();
-                    handler.postDelayed(this::finish, 1000);
-                } else {
-                    loadNewRecipe();
-                    updateIngredientsGrid();
-                    updateBeakerDisplay();
-                    updateStatus();
-                    isTransitioning = false;
-                    markInProgress();
-                }
-            }, 1500);
-        }
-    }
-
-    private void updateStatus() {
-        if (completedRecipes < RECIPES_TO_COMPLETE) {
-            statusText.setText(getString(R.string.recipe_progress, (completedRecipes + 1), RECIPES_TO_COMPLETE, currentRecipe.getResult()));
-            taskDescription.setText(getString(R.string.ingredients_needed, currentRecipe.getDescription()));
+            paused = true;
+            pausedAt = System.currentTimeMillis();
+            stopTimer();
+            pauseButton.setText(R.string.resume);
+            pauseButton.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_play, 0, 0, 0);
+            Toast.makeText(this, R.string.paused, Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -268,87 +223,96 @@ public class Level1Activity extends GameActivity {
     // --- Mid-game save / restore ---
 
     private void saveGameState() {
-        markInProgress();
+        StringBuilder wallSb = new StringBuilder();
+        if (walls != null) {
+            for (boolean w : walls) {
+                wallSb.append(w ? '1' : '0');
+            }
+        }
+        long elapsed = paused && pausedAt > 0L
+                ? pausedAt - startTime
+                : System.currentTimeMillis() - startTime;
+        getSharedPreferences("TCPuzzleStats", MODE_PRIVATE)
+                .edit()
+                .putBoolean("level_1_in_progress", true)
+                .putInt("level_1_saved_player_pos", playerPos)
+                .putString("level_1_saved_walls", wallSb.toString())
+                .putLong("level_1_saved_elapsed_ms", Math.max(0L, elapsed))
+                .apply();
     }
 
     private void restoreState() {
         SharedPreferences prefs = getSharedPreferences("TCPuzzleStats", MODE_PRIVATE);
-        if (!prefs.getBoolean("level_1_in_progress", false)) {
-            return;
+        String savedWalls = prefs.getString("level_1_saved_walls", null);
+        if (savedWalls != null && savedWalls.length() == MazeGenerator.GRID_CELLS) {
+            walls = new boolean[MazeGenerator.GRID_CELLS];
+            for (int i = 0; i < MazeGenerator.GRID_CELLS; i++) {
+                walls[i] = savedWalls.charAt(i) == '1';
+            }
+            playerPos = prefs.getInt("level_1_saved_player_pos", START_POS);
+            if (playerPos < 0 || playerPos >= MazeGenerator.GRID_CELLS || walls[playerPos]) {
+                playerPos = START_POS;
+                walls[playerPos] = false;
+            }
+            if (!MazeGenerator.isSolvable(walls, playerPos, END_POS)) {
+                walls = MazeGenerator.generateMaze();
+                playerPos = START_POS;
+            }
+        } else {
+            walls = MazeGenerator.generateMaze();
+            playerPos = START_POS;
         }
-        String result = prefs.getString("level_1_saved_result", null);
-        String ingredients = prefs.getString("level_1_saved_ingredients", null);
-        String description = prefs.getString("level_1_saved_description", null);
-        String savedBeaker = prefs.getString("level_1_saved_beaker", "");
-        // Bug 3: Restore startTime
-        startTime = prefs.getLong("level_1_saved_start_time", System.currentTimeMillis());
-        if (result == null || ingredients == null) {
-            clearSavedState();
-            return;
-        }
-        currentRecipe = new Recipe(result, Arrays.asList(ingredients.split(",", -1)).toArray(new String[0]), description);
-        beakerContentsList.clear();
-        if (savedBeaker != null && !savedBeaker.isEmpty()) {
-            beakerContentsList.addAll(Arrays.asList(savedBeaker.split(",", -1)));
-        }
-        // Restore completedRecipes count
-        completedRecipes = prefs.getInt("level_1_completed_count", 0);
-    }
-
-    private void markInProgress() {
-        if (currentRecipe == null) {
-            return;
-        }
-        SharedPreferences prefs = getSharedPreferences("TCPuzzleStats", MODE_PRIVATE);
-        SharedPreferences.Editor editor = prefs.edit();
-        editor.putBoolean("level_1_in_progress", true);
-        editor.putLong("level_1_saved_start_time", startTime); // Bug 3: save startTime
-        editor.putString("level_1_saved_beaker", String.join(",", beakerContentsList));
-        editor.putString("level_1_saved_result", currentRecipe.getResult());
-        editor.putString("level_1_saved_ingredients", String.join(",", currentRecipe.getIngredients()));
-        editor.putString("level_1_saved_description", currentRecipe.getDescription());
-        editor.putInt("level_1_completed_count", completedRecipes); // Bug 3: save completed count
-        editor.apply();
+        long savedElapsedMs = prefs.getLong("level_1_saved_elapsed_ms", 0L);
+        startTime = System.currentTimeMillis() - savedElapsedMs;
+        renderMaze();
     }
 
     private void clearSavedState() {
         SharedPreferences prefs = getSharedPreferences("TCPuzzleStats", MODE_PRIVATE);
         SharedPreferences.Editor editor = prefs.edit();
         editor.remove("level_1_in_progress");
-        editor.remove("level_1_saved_start_time"); // Bug 3: clear saved startTime
-        editor.remove("level_1_saved_beaker");
-        editor.remove("level_1_saved_result");
-        editor.remove("level_1_saved_ingredients");
-        editor.remove("level_1_saved_description");
-        editor.remove("level_1_completed_count"); // Bug 3: clear completed count
+        editor.remove("level_1_saved_player_pos");
+        editor.remove("level_1_saved_walls");
+        editor.remove("level_1_saved_elapsed_ms");
         editor.apply();
     }
 
     private void restartLevel() {
+        // Reset player position and regenerate maze
         handler.removeCallbacksAndMessages(null);
-        isTransitioning = false;
-        isLevelCompleted = false;
+        isLevelWon = false;
+        stopTimer();
+        initializeMaze();
         startTime = System.currentTimeMillis();
-        completedRecipes = 0;
-        beakerContentsList.clear();
-        loadNewRecipe();
-        updateIngredientsGrid();
-        updateBeakerDisplay();
-        updateStatus();
-        markInProgress();
+        paused = false;
+        pausedAt = 0L;
+        pauseButton.setText(R.string.pause);
+        pauseButton.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_pause, 0, 0, 0);
+        startTimer();
+        clearSavedState();
     }
 
     @Override
     protected void onPause() {
         super.onPause();
-        if (!isLevelCompleted) {
+        stopTimer(); // stop timer when app goes to background
+        if (!isLevelWon && paused) {
             saveGameState();
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (!paused && !isLevelWon) {
+            startTimer();
         }
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        stopTimer();
         handler.removeCallbacksAndMessages(null);
     }
 }
