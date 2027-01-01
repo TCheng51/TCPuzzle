@@ -131,9 +131,24 @@
     <string name="circuit_sink_desc">目标灯泡方格</string>
     <string name="circuit_tile_desc">第 %1$d 行第 %2$d 列电线方格</string>
 
-    <string name="level_6">第 6 关</string>
-    <string name="level6_title">第 6 关：算式谜题</string>
-    <string name="level6_full_name">第 6 关：算式谜题</string>
+    <string name="level_1">游戏 1</string>
+    <string name="level_2">游戏 2</string>
+    <string name="level_3">游戏 3</string>
+    <string name="level_4">游戏 4</string>
+    <string name="level_5">游戏 5</string>
+    <string name="level_6">游戏 6</string>
+    <string name="level_7">游戏 7</string>
+    <string name="level1_full_name">游戏 1：迷你迷宫</string>
+    <string name="level2_full_name">游戏 2：迷你合并</string>
+    <string name="level3_full_name">游戏 3：电路连接</string>
+    <string name="level4_full_name">游戏 4：数字游戏</string>
+    <string name="level5_full_name">游戏 5：4×4 数独</string>
+    <string name="level6_full_name">游戏 6：算式谜题</string>
+    <string name="level7_full_name">游戏 7：逻辑推理</string>
+    <string name="level3_title">游戏 3：电路连接</string>
+    <string name="level5_title">游戏 5：4×4 数独</string>
+    <string name="level6_title">游戏 6：算式谜题</string>
+    <string name="level7_title">游戏 7：逻辑推理</string>
     <string name="equation_instructions">每个数字使用一次并选择运算符，算出目标值。</string>
     <string name="equation_order_hint">严格从左到右计算（仅限整数步骤）</string>
     <string name="equation_target_default">目标：24</string>
@@ -145,10 +160,6 @@
     <string name="equation_result_match">= %1$d ✓</string>
     <string name="equation_error_div_zero">无效：除以 0</string>
     <string name="equation_error_non_integer">无效：有余数</string>
-
-    <string name="level_7">第 7 关</string>
-    <string name="level7_title">第 7 关：4×4 数独</string>
-    <string name="level7_full_name">第 7 关：数独</string>
     <string name="sudoku_instructions">在每行、每列和每个 2×2 宫格中填入 1–4 且不重复。</string>
     <string name="sudoku_filled_default">已填：7/16</string>
     <string name="sudoku_filled_format">已填：%1$d/%2$d</string>

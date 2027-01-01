@@ -8,16 +8,14 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import android.content.SharedPreferences;
 import android.widget.Button;
 import android.widget.TextView;
 import android.view.View;
-import java.util.stream.IntStream;
 
 public class StatisticsActivity extends AppCompatActivity {
 
-    private SharedPreferences sharedPreferences;
-    
+    private GameProgressStore progressStore;
+
     private final TextView[] statusViews = new TextView[7];
     private final TextView[] timeViews = new TextView[7];
 
@@ -32,8 +30,8 @@ public class StatisticsActivity extends AppCompatActivity {
             return insets;
         });
 
-        sharedPreferences = getSharedPreferences("TCPuzzleStats", MODE_PRIVATE);
-        
+        progressStore = new GameProgressStore(this);
+
         statusViews[0] = findViewById(R.id.level1Status);
         statusViews[1] = findViewById(R.id.level2Status);
         statusViews[2] = findViewById(R.id.level3Status);
@@ -56,13 +54,12 @@ public class StatisticsActivity extends AppCompatActivity {
         updateUI();
 
         resetButton.setOnClickListener(v -> {
-            SharedPreferences.Editor editor = sharedPreferences.edit();
-            editor.clear();
-            editor.apply();
+            progressStore.resetAllProgress();
             updateUI();
         });
 
-        backButton.setOnClickListener(v -> finish());
+        backButton.setOnClickListener(v ->
+                ActivityTransitions.finishWithTransition(StatisticsActivity.this, android.R.anim.fade_in, android.R.anim.fade_out));
     }
 
     @Override
@@ -72,23 +69,29 @@ public class StatisticsActivity extends AppCompatActivity {
     }
 
     private void updateUI() {
-        IntStream.range(0, 7).forEach(i -> {
-            String levelKey = "level_" + (i + 1);
-            boolean isCompleted = sharedPreferences.getBoolean(levelKey + "_completed", false);
-            long fastestTime = sharedPreferences.getLong(levelKey + "_fastest_time", -1);
+        for (int i = 0; i < 7; i++) {
+            int gameId = i + 1;
+            GameProgress progress = progressStore.getGameProgress(gameId);
 
-            if (isCompleted) {
+            if (progress.isCompleted()) {
                 statusViews[i].setVisibility(View.VISIBLE);
                 statusViews[i].setText(R.string.completed);
             } else {
                 statusViews[i].setVisibility(View.INVISIBLE);
             }
 
-            if (fastestTime != -1) {
-                timeViews[i].setText(getResources().getQuantityString(R.plurals.seconds, (int) fastestTime, fastestTime));
+            Integer bestTime = progress.getBestTimeSeconds();
+            if (bestTime != null) {
+                timeViews[i].setText(formatTime(bestTime));
             } else {
-                timeViews[i].setText("---");
+                timeViews[i].setText(R.string.no_time);
             }
-        });
+        }
+    }
+
+    private String formatTime(int totalSeconds) {
+        int minutes = totalSeconds / 60;
+        int seconds = totalSeconds % 60;
+        return String.format("%02d:%02d", minutes, seconds);
     }
 }
