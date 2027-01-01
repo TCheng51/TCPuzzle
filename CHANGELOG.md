@@ -2,6 +2,38 @@
 
 All notable changes to the **TCPuzzle** project will be documented in this file.
 
+## [1.4.1] - 2027-01-01
+
+### Fixed
+
+- **Statistics Screen String Errors**: Fixed missing and incorrect string resources in Chinese (Simplified and Traditional) locales. Added all missing `level_X_full_name`, `level_X_title`, and `level_X` strings. Corrected swapped game names (Sudoku was incorrectly labeled as Game 7 instead of Game 5, and Logic Grid was incorrectly labeled as Game 5 instead of Game 7).
+- **StatisticsActivity Data Source**: Updated `StatisticsActivity` to use `GameProgressStore` instead of reading legacy `level_*` SharedPreferences keys directly. Now displays completion status and best times from the same data source as the Game Selection screen.
+- **Time Format Consistency**: Changed statistics time display from plurals (`"%d seconds"`) to `MM:SS` format (e.g., "01:23"), consistent with the Game Selection screen.
+- **Level1Activity Save State**: Fixed game state saving in `Level1Activity.onPause()` — now saves whenever the level isn't won, not just when paused. Progress is preserved even if the user backgrounds the app without pausing.
+- **Level7Activity Hardcoded Puzzle Count**: Replaced hardcoded puzzle count (`2`) with `LogicPuzzle.getPuzzleCount()` to support adding more puzzles in the future.
+- **Hardcoded Toast Strings**: Replaced all hardcoded English Toast messages in `Level2Activity` and `Level7Activity` with string resources, enabling proper localization.
+- **LogicPuzzle Hint Strings**: Converted hardcoded hint strings to string resources (`int[] hintResIds` instead of `String[] hints`), enabling multi-language support for hints.
+- **GameActivity Legacy Key Writing**: Removed dual-writing to legacy `level_*` keys in `GameActivity.saveLevelStats()`. Now only writes to `GameProgressStore` (new `game_*` keys). Migration handles legacy data conversion.
+
+### Added
+
+- **New String Resources**: Added 10 hint strings and 13 Toast message strings to all three languages (English, Simplified Chinese, Traditional Chinese).
+- **LogicPuzzle.getPuzzleCount()**: New method to retrieve the total number of available logic puzzles.
+
+### Technical Details
+
+- **Modified Files**:
+  - `StatisticsActivity.java` — Switched to `GameProgressStore`, updated time format, improved back button transition
+  - `Level1Activity.java` — Fixed `onPause()` save condition
+  - `Level7Activity.java` — Fixed hardcoded puzzle count, replaced Toast strings with resources, updated to use `hintResIds`
+  - `Level2Activity.java` — Replaced 10 hardcoded Toast strings with resources
+  - `LogicPuzzle.java` — Changed hints to string resource IDs, added `getPuzzleCount()`
+  - `GameActivity.java` — Removed legacy key dual-writing, removed unused `STATS_PREFS` constant
+  - `strings.xml` (English, zh-rCN, zh-rTW) — Added missing level strings, fixed swapped game names, added hint and Toast strings
+- **Backward Compatibility**: Legacy `level_*` keys are still migrated by `GameProgressStore` on first launch. No user action required.
+
+---
+
 ## [1.4.0] - 2027-01-01
 
 ### Changed
