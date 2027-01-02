@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Night variant of nature_background: dark forest gradient. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:startColor="#16301B"
+        android:centerColor="#1F4A29"
+        android:endColor="#122216"
+        android:angle="270"
+        android:type="linear" />
+</shape>

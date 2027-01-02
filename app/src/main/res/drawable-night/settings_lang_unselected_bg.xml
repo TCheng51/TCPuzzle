@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Night variant of the unselected language chip: dark fill so the
+     night-mode text color (nature_text_dark, flipped to light) stays readable. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#302E7D32">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="14dp" />
+            <solid android:color="#2A3B2D" />
+            <stroke android:width="1.5dp" android:color="#A5D6A7" />
+        </shape>
+    </item>
+</ripple>

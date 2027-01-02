@@ -68,7 +68,7 @@
 
                 <!-- Header -->
                 <TableRow
-                    android:background="@color/nature_green_dark"
+                    android:background="@color/nature_green_deep"
                     android:padding="6dp">
                     <TextView
                         android:layout_width="0dp"
