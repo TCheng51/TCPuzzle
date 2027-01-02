@@ -323,6 +323,8 @@ public class Level5Activity extends GameActivity {
     protected void onResume() {
         super.onResume();
         if (!state.isCompleted()) {
+            // Re-anchor the clock so time spent in the background never counts.
+            startTime = excludeBackgroundTime(startTime, false);
             startTimer();
         }
     }

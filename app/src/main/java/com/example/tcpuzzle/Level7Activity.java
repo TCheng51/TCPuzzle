@@ -172,7 +172,8 @@ public class Level7Activity extends GameActivity {
         SharedPreferences prefs = getSharedPreferences("TCPuzzleStats", MODE_PRIVATE);
         SharedPreferences.Editor editor = prefs.edit();
         editor.putBoolean("level_7_in_progress", true);
-        editor.putLong("level_7_saved_start_time", startTime);
+        // Persist elapsed play time so time spent outside the game never counts.
+        editor.putLong("level_7_saved_elapsed_ms", Math.max(0L, System.currentTimeMillis() - startTime));
 
         // Save puzzle index and spinner selections
         int puzzleIndex = getPuzzleIndex(currentPuzzle);
@@ -191,8 +192,16 @@ public class Level7Activity extends GameActivity {
             return;
         }
 
-        // Restore startTime
-        startTime = prefs.getLong("level_7_saved_start_time", System.currentTimeMillis());
+        // Restore startTime from elapsed play time so time spent outside the
+        // game never counts (legacy saves stored the absolute start time).
+        long now = System.currentTimeMillis();
+        if (prefs.contains("level_7_saved_elapsed_ms")) {
+            startTime = now - prefs.getLong("level_7_saved_elapsed_ms", 0L);
+        } else if (prefs.contains("level_7_saved_start_time")) {
+            startTime = prefs.getLong("level_7_saved_start_time", now);
+        } else {
+            startTime = now;
+        }
 
         // Restore puzzle
         int puzzleIndex = prefs.getInt("level_7_saved_puzzle_index", 0);
@@ -211,6 +220,7 @@ public class Level7Activity extends GameActivity {
         SharedPreferences prefs = getSharedPreferences("TCPuzzleStats", MODE_PRIVATE);
         SharedPreferences.Editor editor = prefs.edit();
         editor.remove("level_7_in_progress");
+        editor.remove("level_7_saved_elapsed_ms");
         editor.remove("level_7_saved_start_time");
         editor.remove("level_7_saved_puzzle_index");
         for (int i = 0; i < 4; i++) {
@@ -237,6 +247,13 @@ public class Level7Activity extends GameActivity {
         setupSpinners();
         startTime = System.currentTimeMillis();
         clearSavedState();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Time spent in the background must not count toward this game's timer.
+        startTime = excludeBackgroundTime(startTime, false);
     }
 
     @Override

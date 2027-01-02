@@ -304,7 +304,13 @@ public class Level1Activity extends GameActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (!paused && !isLevelWon) {
+        if (isLevelWon) {
+            return;
+        }
+        // Re-anchor the clock so time spent in the background never counts.
+        // When manually paused, the pause logic already owns that time span.
+        startTime = excludeBackgroundTime(startTime, paused);
+        if (!paused) {
             startTimer();
         }
     }

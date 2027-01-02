@@ -23,6 +23,7 @@ public abstract class GameActivity extends AppCompatActivity {
     private boolean soundEnabled;
     private boolean vibrationEnabled;
     private GameProgressStore progressStore;
+    private long backgroundedAtMs = 0L;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,6 +39,34 @@ public abstract class GameActivity extends AppCompatActivity {
             winSoundId = soundPool.load(this, R.raw.win_sound, 1);
             failSoundId = soundPool.load(this, R.raw.fail_sound, 1);
         }
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (backgroundedAtMs == 0L) {
+            backgroundedAtMs = System.currentTimeMillis();
+        }
+    }
+
+    /**
+     * Call from {@link #onResume()} with the level's {@code startTime} before the
+     * timer is (re)started. Time spent in the background is added back to
+     * {@code startTime} so it never counts toward the timer or the recorded best
+     * time. Pass {@code clockPaused = true} when the level is manually paused:
+     * the pause logic already accounts for that span itself, so the background
+     * span must not be applied twice.
+     *
+     * @return the re-anchored start time
+     */
+    protected final long excludeBackgroundTime(long startTime, boolean clockPaused) {
+        long backgroundedAt = backgroundedAtMs;
+        backgroundedAtMs = 0L;
+        if (backgroundedAt == 0L || clockPaused) {
+            return startTime;
+        }
+        long awayMs = System.currentTimeMillis() - backgroundedAt;
+        return awayMs > 0 ? startTime + awayMs : startTime;
     }
 
     protected void saveLevelStats(int level, long startTime) {

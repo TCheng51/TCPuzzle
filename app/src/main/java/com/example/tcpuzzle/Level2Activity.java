@@ -280,8 +280,15 @@ public class Level2Activity extends GameActivity {
         String ingredients = prefs.getString("level_2_saved_ingredients", null);
         String description = prefs.getString("level_2_saved_description", null);
         String savedBeaker = prefs.getString("level_2_saved_beaker", "");
-        // Bug 3: Restore startTime
-        startTime = prefs.getLong("level_2_saved_start_time", System.currentTimeMillis());
+        long now = System.currentTimeMillis();
+        if (prefs.contains("level_2_saved_elapsed_ms")) {
+            startTime = now - prefs.getLong("level_2_saved_elapsed_ms", 0L);
+        } else if (prefs.contains("level_2_saved_start_time")) {
+            // Legacy saves stored the absolute start time.
+            startTime = prefs.getLong("level_2_saved_start_time", now);
+        } else {
+            startTime = now;
+        }
         if (result == null || ingredients == null) {
             clearSavedState();
             return;
@@ -302,7 +309,8 @@ public class Level2Activity extends GameActivity {
         SharedPreferences prefs = getSharedPreferences("TCPuzzleStats", MODE_PRIVATE);
         SharedPreferences.Editor editor = prefs.edit();
         editor.putBoolean("level_2_in_progress", true);
-        editor.putLong("level_2_saved_start_time", startTime); // Bug 3: save startTime
+        // Persist elapsed play time so time spent outside the game never counts.
+        editor.putLong("level_2_saved_elapsed_ms", Math.max(0L, System.currentTimeMillis() - startTime));
         editor.putString("level_2_saved_beaker", String.join(",", beakerContentsList));
         editor.putString("level_2_saved_result", currentRecipe.getResult());
         editor.putString("level_2_saved_ingredients", String.join(",", currentRecipe.getIngredients()));
@@ -315,7 +323,8 @@ public class Level2Activity extends GameActivity {
         SharedPreferences prefs = getSharedPreferences("TCPuzzleStats", MODE_PRIVATE);
         SharedPreferences.Editor editor = prefs.edit();
         editor.remove("level_2_in_progress");
-        editor.remove("level_2_saved_start_time"); // Bug 3: clear saved startTime
+        editor.remove("level_2_saved_elapsed_ms");
+        editor.remove("level_2_saved_start_time");
         editor.remove("level_2_saved_beaker");
         editor.remove("level_2_saved_result");
         editor.remove("level_2_saved_ingredients");
@@ -336,6 +345,13 @@ public class Level2Activity extends GameActivity {
         updateBeakerDisplay();
         updateStatus();
         markInProgress();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Time spent in the background must not count toward this game's timer.
+        startTime = excludeBackgroundTime(startTime, false);
     }
 
     @Override

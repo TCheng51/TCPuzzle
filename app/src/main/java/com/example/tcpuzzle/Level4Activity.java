@@ -138,25 +138,87 @@ public class Level4Activity extends GameActivity {
                 .putBoolean("level_4_in_progress", true)
                 .putString("level_4_saved_board", sb.toString())
                 .putInt("level_4_saved_empty", board.getEmptyPos())
-                .putLong("level_4_saved_start_time", startTime)
+                .putLong("level_4_saved_elapsed_ms", Math.max(0L, System.currentTimeMillis() - startTime))
                 .apply();
     }
 
     private void restoreState() {
         SharedPreferences prefs = getSharedPreferences("TCPuzzleStats", MODE_PRIVATE);
-        startTime = prefs.getLong("level_4_saved_start_time", System.currentTimeMillis());
-        String boardStr = prefs.getString("level_4_saved_board", null);
-        if (boardStr == null) {
+        long now = System.currentTimeMillis();
+        if (prefs.contains("level_4_saved_elapsed_ms")) {
+            startTime = now - prefs.getLong("level_4_saved_elapsed_ms", 0L);
+        } else if (prefs.contains("level_4_saved_start_time")) {
+            // Legacy saves stored the absolute start time.
+            startTime = prefs.getLong("level_4_saved_start_time", now);
+        } else {
+            startTime = now;
+        }
+
+        int[] tiles = parseSavedBoard(prefs.getString("level_4_saved_board", null));
+        int emptyPos = prefs.getInt("level_4_saved_empty", 8);
+        if (tiles == null || emptyPos < 0 || emptyPos >= tiles.length || tiles[emptyPos] != 0
+                || !hasValidTileSet(tiles) || !hasEvenInversions(tiles)) {
+            // Corrupt or unsolvable save: fall back to a fresh shuffled board.
             board.reset();
             board.shuffle();
             return;
         }
-        String[] parts = boardStr.split(",", -1);
-        int[] tiles = new int[9];
-        for (int i = 0; i < tiles.length; i++) {
-            tiles[i] = Integer.parseInt(parts[i].trim());
+        board.setState(tiles, emptyPos);
+    }
+
+    /** Parses the saved board string, returning null for any malformed content. */
+    private static int[] parseSavedBoard(String boardStr) {
+        if (boardStr == null) {
+            return null;
         }
-        board.setState(tiles, prefs.getInt("level_4_saved_empty", 8));
+        String[] parts = boardStr.split(",", -1);
+        if (parts.length != 9) {
+            return null;
+        }
+        int[] tiles = new int[9];
+        try {
+            for (int i = 0; i < tiles.length; i++) {
+                tiles[i] = Integer.parseInt(parts[i].trim());
+            }
+        } catch (NumberFormatException e) {
+            return null;
+        }
+        return tiles;
+    }
+
+    /** Returns true when the tiles are a permutation of 0..8 with exactly one blank. */
+    private static boolean hasValidTileSet(int[] tiles) {
+        boolean[] seen = new boolean[9];
+        int blanks = 0;
+        for (int tile : tiles) {
+            if (tile < 0 || tile > 8) {
+                return false;
+            }
+            if (tile == 0) {
+                blanks++;
+            } else if (seen[tile]) {
+                return false;
+            } else {
+                seen[tile] = true;
+            }
+        }
+        return blanks == 1;
+    }
+
+    /** A 3x3 board is solvable iff its inversion count (excluding the blank) is even. */
+    private static boolean hasEvenInversions(int[] tiles) {
+        int inversions = 0;
+        for (int i = 0; i < tiles.length; i++) {
+            if (tiles[i] == 0) {
+                continue;
+            }
+            for (int j = i + 1; j < tiles.length; j++) {
+                if (tiles[j] != 0 && tiles[i] > tiles[j]) {
+                    inversions++;
+                }
+            }
+        }
+        return inversions % 2 == 0;
     }
 
     private void clearSavedState() {
@@ -165,6 +227,7 @@ public class Level4Activity extends GameActivity {
         editor.remove("level_4_in_progress");
         editor.remove("level_4_saved_board");
         editor.remove("level_4_saved_empty");
+        editor.remove("level_4_saved_elapsed_ms");
         editor.remove("level_4_saved_start_time");
         editor.apply();
     }
@@ -177,6 +240,13 @@ public class Level4Activity extends GameActivity {
         updateButtons();
         startTime = System.currentTimeMillis();
         clearSavedState();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Time spent in the background must not count toward this game's timer.
+        startTime = excludeBackgroundTime(startTime, false);
     }
 
     @Override
