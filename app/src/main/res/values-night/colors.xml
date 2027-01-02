@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Night-mode overrides.
+     The light palette assumes light surfaces (nature_background, wood_panel_bg,
+     bordered_panel). Those drawables get dark variants in drawable-night/, so the
+     text colors that sit on them are flipped here to stay readable in dark theme.
+     Colors used on fixed-surface elements (green buttons, statistics header row,
+     Level 1 grid walls via nature_green_deep) are intentionally NOT overridden. -->
+<resources>
+    <!-- Headings / titles: dark green on light surfaces -> light green on dark surfaces -->
+    <color name="nature_green_dark">#A5D6A7</color>
+    <color name="nature_green_primary">#81C784</color>
+
+    <!-- Earth accents used as text on panels -->
+    <color name="nature_brown_dark">#D7CCC8</color>
+    <color name="nature_brown_primary">#D7CCC8</color>
+
+    <!-- Body text -->
+    <color name="nature_text_dark">#E8F5E9</color>
+    <color name="nature_text_medium">#A6B6A2</color>
+
+    <!-- Level 1 maze path: was near-white, must contrast with the now light walls -->
+    <color name="nature_bg_light">#213826</color>
+</resources>

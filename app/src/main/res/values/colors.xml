@@ -5,6 +5,8 @@
     <!-- Nature Theme Primary Palette -->
     <color name="nature_green_dark">#1B4D2E</color>
     <color name="nature_green_primary">#2E7D32</color>
+    <!-- Stable dark green that never flips in night mode (e.g. statistics header) -->
+    <color name="nature_green_deep">#1B4D2E</color>
 
     <!-- Nature Wood & Earth Palette -->
     <color name="nature_brown_dark">#3E2723</color>

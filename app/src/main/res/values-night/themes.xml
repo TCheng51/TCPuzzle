@@ -2,6 +2,9 @@
     <!-- Base application theme (dark variant). -->
     <style name="Base.Theme.TCPuzzle" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/nature_green_dark</item>
+        <!-- nature_green_dark flips to light green at night, so keep the text on
+             default-colored surfaces (buttons, checkboxes) dark to match light mode. -->
+        <item name="colorOnPrimary">@color/nature_green_deep</item>
         <item name="colorSecondary">@color/nature_brown_dark</item>
         <item name="android:windowBackground">@color/nature_bg_dark</item>
         <item name="android:colorBackground">@color/nature_bg_dark</item>
