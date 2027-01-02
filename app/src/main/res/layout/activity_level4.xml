@@ -61,10 +61,10 @@
             android:paddingBottom="24dp">
 
             <TextView
-                android:id="@+id/level2Instructions"
+                android:id="@+id/level4Instructions"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/level2_instructions"
+                android:text="@string/level4_instructions"
                 android:textSize="15sp"
                 android:textColor="@color/nature_text_dark"
                 android:gravity="center"

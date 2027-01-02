@@ -128,13 +128,35 @@
                 android:layout_marginEnd="20dp"
                 android:layout_marginTop="4dp" />
 
+            <TextView
+                android:id="@+id/amyLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/amy"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/nature_green_dark"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="16dp" />
+
             <Spinner
                 android:id="@+id/amySpinner"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
                 android:layout_marginEnd="20dp"
-                android:layout_marginTop="16dp" />
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:id="@+id/benLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ben"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/nature_green_dark"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="12dp" />
 
             <Spinner
                 android:id="@+id/benSpinner"
@@ -142,7 +164,18 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
                 android:layout_marginEnd="20dp"
-                android:layout_marginTop="8dp" />
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:id="@+id/codyLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/cody"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/nature_green_dark"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="12dp" />
 
             <Spinner
                 android:id="@+id/codySpinner"
@@ -150,7 +183,18 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
                 android:layout_marginEnd="20dp"
-                android:layout_marginTop="8dp" />
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:id="@+id/danaLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/dana"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/nature_green_dark"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="12dp" />
 
             <Spinner
                 android:id="@+id/danaSpinner"
@@ -158,7 +202,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
                 android:layout_marginEnd="20dp"
-                android:layout_marginTop="8dp" />
+                android:layout_marginTop="4dp" />
 
             <Button
                 android:id="@+id/hintButton"
