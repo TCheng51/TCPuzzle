@@ -2,6 +2,35 @@
 
 All notable changes to the **TCPuzzle** project will be documented in this file.
 
+## [1.4.2] - 2027-01-02
+
+### Fixed
+
+- **Game 4 Showed Game 2's Instructions**: The Number Puzzle screen displayed the Mini Merge instructions (`level2_instructions`) under the id `level2Instructions`. It now shows the correct Game 4 instructions (`level4_instructions`) with a properly named `level4Instructions` id.
+- **Game 4 Crash When Restoring a Corrupt Save**: `Level4Activity.restoreState()` parsed the saved board without any validation, so a truncated or malformed save threw an exception during `onCreate()`. Restored boards are now length-checked, parsed inside a `try/catch`, and validated as a solvable 3x3 configuration (tiles 0–8, exactly one blank, consistent empty position, even inversion count); invalid saves fall back to a fresh shuffled board, matching Games 3 and 5.
+- **Dark Theme Lost After App Restart**: The dark theme only lived for the current process — `AppCompatDelegate.setDefaultNightMode()` was called solely from SettingsActivity, so the app reverted to the system theme on every restart even though the switch still showed dark as enabled. A new `TcpuzzleApp` application class now re-applies the saved `theme_night` preference at process startup (registered via `android:name` in the manifest).
+- **Dark Theme Visually Ineffective**: Night mode previously looked almost identical to light mode because the main surfaces were light-colored shape drawables with hardcoded colors. Added `drawable-night/` variants of `nature_background`, `wood_panel_bg`, `bordered_panel`, and `settings_lang_unselected_bg`, plus a `values-night/colors.xml` palette that flips text colors (`nature_text_dark`, `nature_text_medium`, `nature_green_dark`, `nature_green_primary`, `nature_brown_dark`, `nature_brown_primary`, `nature_bg_light`) so text stays readable on the dark surfaces. The statistics table header and Level 1 maze walls/path keep their contrast via a new stable `nature_green_deep` color and night overrides.
+- **Game 7 Spinners Were Unlabeled**: The four logic-grid spinners (Amy, Ben, Cody, Dana) had no visible labels, leaving users to guess which dropdown belonged to whom. Each spinner now has a bold label above it using the existing `amy`/`ben`/`cody`/`dana` strings (already translated in all three locales — no new strings added).
+- **Inconsistent Timer Semantics Across Games**: Games 2, 4, and 7 saved the absolute start time, so time spent outside the app counted toward the timer and best time, while Games 1, 3, 5, and 6 already restored elapsed time. All games now use one rule — **time away from the app never counts**: `GameActivity` records when a game is backgrounded and a new `excludeBackgroundTime()` helper re-anchors each game's start time in `onResume()`. Games 2, 4, and 7 now persist `elapsed_ms` instead of an absolute start time (with legacy-key fallback), and Game 1 passes its manual-pause state so the pause logic doesn't double-count.
+
+### Technical Details
+
+- **Modified Files**:
+  - `activity_level4.xml` — Renamed `level2Instructions` → `level4Instructions`, pointed text at `@string/level4_instructions`
+  - `Level4Activity.java` — Added save validation (`parseSavedBoard`, `hasValidTileSet`, `hasEvenInversions`), elapsed-based save/restore with legacy fallback, `onResume()` background-time re-anchor
+  - `GameActivity.java` — Added `backgroundedAtMs` tracking in `onPause()` and `excludeBackgroundTime(startTime, clockPaused)` helper
+  - `Level1Activity.java`–`Level7Activity.java` — `onResume()` re-anchors `startTime`; Games 2 and 7 persist `level_N_saved_elapsed_ms` (legacy `level_N_saved_start_time` still read and cleared)
+  - `activity_level7.xml` — Added four spinner labels
+  - `AndroidManifest.xml`, `TcpuzzleApp.java` (new) — Re-apply saved night mode at process startup
+  - `values-night/themes.xml` — Added `colorOnPrimary` so default-colored surfaces keep dark text in night mode
+  - `values-night/colors.xml` (new), `values/colors.xml` — Night text/surface palette; new `nature_green_deep`
+  - `drawable-night/` (new) — Night variants of `nature_background`, `wood_panel_bg`, `bordered_panel`, `settings_lang_unselected_bg`
+  - `activity_statistics.xml` — Header row uses non-flipping `nature_green_deep`
+  - `app/build.gradle.kts` — `versionName` 1.4.2, `versionCode` 2
+- **Backward Compatibility**: Legacy absolute-start-time save keys are read once and migrated to elapsed-time keys; corrupt Game 4 saves degrade to a fresh board instead of crashing.
+
+---
+
 ## [1.4.1] - 2027-01-01
 
 ### Fixed

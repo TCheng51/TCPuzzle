@@ -45,17 +45,17 @@ All 7 games are open from the Game Selection screen:
 - **Migration Support**: Automatically migrates legacy level data to the new game format.
 
 ### Other App Features
-- **Settings**: Turn sound effects and vibration on or off, and switch between light and dark theme.
+- **Settings**: Turn sound effects and vibration on or off, and switch between light and dark theme. The theme choice is remembered across app restarts.
 - **Language Selection**: Choose System, English, Simplified Chinese, or Traditional Chinese.
 - **Statistics**: View completion status and fastest completion times for all seven games, or reset all saved stats.
 - **Auto-Save**: Your progress in a game is saved when you leave the screen and restored when you come back.
 
 ## Tech Details
 
-- **Language**: Java (compiler source and target arguments: Java 25; Gradle compile options: Java 21)
+- **Language**: Java (compiler source and target arguments: Java 21; Gradle compile options: Java 21)
 - **Build JDK**: Java 25 (Gradle daemon toolchain)
 - **Min SDK**: 26 (Android 8.0)
-- **Compile / Target SDK**: 36
+- **Compile / Target SDK**: 37
 - **Build Tool**: Gradle (Android Gradle Plugin 9.5.3)
 
 ## How to Build and Run
